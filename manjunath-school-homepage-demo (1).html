@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B3D4A">
+  <title>Manjunath International School | Home</title>
+  <style>
+    :root {
+      --teal: #0B3D4A;
+      --orange: #E8701A;
+      --sky: #4DB8D4;
+      --gold: #F5A623;
+      --cream: #FAF8F1;
+      --charcoal: #1F2937;
+      --white: #fff;
+      --muted: #66747b;
+      --line: rgba(11,61,74,.14);
+      --shadow: 0 12px 32px rgba(11,61,74,.10);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--cream); color: var(--charcoal);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, select { font: inherit; }
+    .topbar {
+      min-height: 34px; padding: 7px max(4vw, 18px); background: var(--teal); color: #fff;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px;
+    }
+    .top-details, .socials { display:flex; align-items:center; gap:18px; }
+    .top-details span { white-space: nowrap; }
+    .top-details b { color: var(--gold); margin-right: 6px; }
+    .socials a { color: var(--gold); font-weight: 800; }
+    .brandbar {
+      background: var(--teal); color: white; padding: 16px max(4vw, 18px);
+      display:flex; align-items:center; gap:14px;
+    }
+    .brandmark {
+      width:54px; height:54px; flex:0 0 54px; border:2px solid var(--gold); border-radius:50%;
+      display:grid; place-items:center; color:var(--gold); font-family:Georgia,serif; font-size:21px;
+      background:rgba(255,255,255,.06);
+    }
+    .brand-name { font:700 clamp(18px,2.4vw,27px)/1.05 Georgia,serif; letter-spacing:.3px; }
+    .brand-tag { color:#c9eaf1; font:italic 12px Georgia,serif; margin-top:5px; }
+    .actionbar {
+      background:var(--orange); color:white; min-height:74px; display:flex; justify-content:flex-end;
+      align-items:center; gap:clamp(22px,7vw,76px); padding:9px max(5vw,22px);
+    }
+    .action {
+      min-width:64px; display:flex; flex-direction:column; align-items:center; gap:3px;
+      background:none; border:0; color:white; cursor:pointer; font-size:14px;
+    }
+    .action .symbol { font-size:27px; line-height:1.1; }
+    .menu-panel {
+      display:none; background:#fff; padding:14px 5vw; border-bottom:1px solid var(--line);
+      justify-content:flex-end; gap:24px; font-size:14px; font-weight:650;
+    }
+    .menu-panel.open { display:flex; }
+    /* Compact, half-page carousel */
+    .hero {
+      position:relative; height: min(52vh, 490px); min-height:300px; overflow:hidden;
+      background:var(--teal); isolation:isolate;
+    }
+    .slide {
+      position:absolute; inset:0; opacity:0; transition:opacity .8s ease;
+      background-size:cover; background-position:center;
+    }
+    .slide.active { opacity:1; }
+    .slide::before {
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(90deg, rgba(11,61,74,.96) 0%, rgba(11,61,74,.83) 34%, rgba(11,61,74,.10) 76%, rgba(11,61,74,.04) 100%);
+    }
+    .slide-content {
+      position:absolute; left:max(6vw,24px); top:50%; transform:translateY(-50%); z-index:2;
+      max-width:520px; color:white; padding:16px 0;
+    }
+    .eyebrow { color:var(--gold); font-size:12px; font-weight:800; letter-spacing:2px; text-transform:uppercase; }
+    .slide h1 { font:700 clamp(34px,5vw,60px)/1.03 Georgia,serif; margin:12px 0; max-width:550px; }
+    .slide h1 em { color:var(--gold); font-style:normal; }
+    .slide p { color:#e5f2f3; font-size:clamp(14px,1.5vw,17px); line-height:1.55; max-width:410px; }
+    .primary-btn {
+      display:inline-flex; align-items:center; gap:12px; border:0; border-radius:30px;
+      padding:12px 22px; margin-top:10px; background:var(--orange); color:#fff;
+      font-weight:750; cursor:pointer; box-shadow:0 5px 14px rgba(232,112,26,.22);
+    }
+    .primary-btn:hover { background:#d45e12; transform:translateY(-1px); }
+    .slider-controls {
+      position:absolute; z-index:4; bottom:18px; left:50%; transform:translateX(-50%);
+      display:flex; align-items:center; gap:9px;
+    }
+    .dot { width:9px; height:9px; border:1px solid white; border-radius:50%; background:transparent; cursor:pointer; padding:0; }
+    .dot.active { background:var(--gold); border-color:var(--gold); transform:scale(1.2); }
+    .slide-arrow {
+      position:absolute; z-index:4; top:50%; transform:translateY(-50%); border:1px solid rgba(255,255,255,.6);
+      background:rgba(11,61,74,.45); color:white; width:40px; height:40px; border-radius:50%; cursor:pointer;
+    }
+    .slide-arrow.prev { left:16px; } .slide-arrow.next { right:16px; }
+    .wave {
+      position:absolute; bottom:-1px; left:0; width:100%; height:22px; z-index:3;
+      background:var(--cream); clip-path:polygon(0 55%,15% 90%,33% 45%,50% 72%,70% 20%,86% 55%,100% 12%,100% 100%,0 100%);
+      border-top:4px solid var(--sky);
+    }
+    /* Search panel */
+    .search-wrap { background:#e7f2f5; padding:34px 18px 40px; }
+    .search-card {
+      max-width:1040px; margin:auto; background:#fff; border:1px solid #d9e6e9;
+      box-shadow:var(--shadow); padding:25px; border-radius:12px;
+    }
+    .search-heading { text-align:center; margin-bottom:20px; }
+    .search-heading h2 { margin:0; color:var(--teal); font:700 25px Georgia,serif; }
+    .search-heading p { color:var(--muted); margin:7px 0 0; font-size:14px; }
+    .search-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .field label { display:block; font-size:12px; font-weight:750; color:var(--teal); margin:0 0 7px 2px; }
+    .field select {
+      width:100%; height:52px; border:1px solid #d6e0e3; border-radius:5px; padding:0 14px;
+      color:#68767b; background:#fbfcfc; outline-color:var(--sky);
+    }
+    .search-submit { display:flex; justify-content:center; margin-top:20px; }
+    .search-submit button { min-width:210px; justify-content:center; }
+    /* Content */
+    .section { padding:72px 5vw; }
+    .section-inner { max-width:1120px; margin:auto; }
+    .who-grid { display:grid; grid-template-columns: .95fr 1.05fr; gap:48px; align-items:center; }
+    .who-image {
+      min-height:300px; border-radius:8px; overflow:hidden; position:relative;
+      background:#dce9e9; box-shadow:12px 12px 0 rgba(77,184,212,.25);
+    }
+    .who-image img { width:100%; height:100%; min-height:300px; object-fit:cover; display:block; }
+    .section-kicker { color:var(--orange); font-size:12px; letter-spacing:1.8px; font-weight:800; text-transform:uppercase; }
+    .section h2 { color:var(--teal); font:700 clamp(28px,3.5vw,39px)/1.1 Georgia,serif; margin:10px 0 14px; }
+    .who-copy p { font-size:16px; line-height:1.85; color:#5d686d; margin:0 0 14px; }
+    .tabs { display:flex; gap:10px; border-bottom:2px solid #e6edef; margin:0 0 20px; }
+    .tab {
+      background:none; border:0; padding:12px 16px; color:var(--teal); font-weight:700; cursor:pointer;
+      border-bottom:3px solid transparent; margin-bottom:-2px;
+    }
+    .tab.active { border-color:var(--orange); color:var(--orange); }
+    .tab-content { min-height:120px; }
+    .tab-content p { margin:0; }
+    /* User-owned future content area: intentionally empty */
+    .future-section { min-height:190px; padding:40px 5vw; background:#eaf4f6; border-top:1px solid #d9eaee; border-bottom:1px solid #d9eaee; }
+    .future-inner { max-width:1120px; margin:auto; min-height:108px; }
+    /* Address and map */
+    .contact-section { background:var(--cream); padding:70px 5vw 0; }
+    .contact-grid { max-width:1120px; margin:auto; display:grid; grid-template-columns:.8fr 1.2fr; gap:28px; align-items:stretch; }
+    .address-card {
+      background:var(--white); border:1px solid var(--line); border-top:5px solid var(--orange);
+      padding:32px; border-radius:8px; text-align:center; box-shadow:var(--shadow);
+      display:flex; flex-direction:column; justify-content:center; min-height:300px;
+    }
+    .address-icon { font-size:40px; color:var(--teal); margin-bottom:14px; }
+    .address-card h3 { color:var(--teal); font:700 23px Georgia,serif; margin:0 0 14px; }
+    .address-card p { color:#647178; line-height:1.8; margin:5px 0; }
+    .map-card { min-height:300px; border-radius:8px; overflow:hidden; background:#dfe9e9; border:1px solid var(--line); }
+    .map-card iframe { width:100%; height:100%; min-height:300px; border:0; display:block; filter:saturate(.8); }
+    footer { margin-top:62px; background:var(--teal); color:white; padding:24px 5vw; text-align:center; }
+    footer p { margin:0; font-size:13px; color:#d7e8eb; }
+    footer strong { color:var(--gold); }
+    /* Pen and paper intro loader */
+    .loader {
+      position:fixed; inset:0; z-index:99; background:var(--teal); display:grid; place-items:center;
+      transition:opacity .55s ease, visibility .55s ease;
+    }
+    .loader.hide { opacity:0; visibility:hidden; }
+    .loader-inner { text-align:center; color:white; }
+    .paper {
+      width:160px; height:112px; margin:0 auto 20px; background:var(--cream); border-radius:4px;
+      box-shadow:0 12px 30px rgba(0,0,0,.2); position:relative; transform:rotate(-5deg);
+      display:grid; place-items:center; overflow:hidden;
+    }
+    .paper::before { content:""; position:absolute; left:18px; right:18px; top:27px; height:1px; background:#d7e1df; box-shadow:0 18px #d7e1df,0 36px #d7e1df; }
+    .draw-line { position:absolute; width:75px; height:38px; border:3px solid var(--orange); border-left-color:transparent; border-bottom-color:transparent; border-radius:50%; transform:rotate(15deg); animation:draw 1.5s ease-in-out infinite; }
+    .pen { position:absolute; width:9px; height:65px; background:var(--gold); border-radius:5px; top:16px; left:80px; transform:rotate(35deg); transform-origin:bottom center; animation:write 1.5s ease-in-out infinite; box-shadow:inset -2px 0 rgba(0,0,0,.18); }
+    .pen::after { content:""; position:absolute; bottom:-7px; left:1px; border-left:3px solid transparent; border-right:3px solid transparent; border-top:8px solid #d8dce0; }
+    .loader-title { font:700 18px Georgia,serif; letter-spacing:.4px; }
+    .loader-sub { color:#c8e4e9; font-size:11px; margin-top:6px; letter-spacing:2px; text-transform:uppercase; }
+    @keyframes write { 0%,100% { transform:translate(0,0) rotate(35deg); } 50% { transform:translate(-14px,8px) rotate(25deg); } }
+    @keyframes draw { 0% { clip-path:inset(0 100% 0 0); } 100% { clip-path:inset(0 0 0 0); } }
+    @media (max-width:760px) {
+      .topbar { display:none; }
+      .brandbar { padding:13px 17px; min-height:78px; }
+      .brandmark { width:47px; height:47px; flex-basis:47px; font-size:18px; }
+      .brand-name { font-size:18px; max-width:250px; }
+      .brand-tag { font-size:11px; }
+      .actionbar { min-height:68px; gap:0; justify-content:space-around; padding:8px 10px; }
+      .action { flex:1; font-size:13px; }
+      .action .symbol { font-size:25px; }
+      .menu-panel { justify-content:space-around; flex-wrap:wrap; gap:14px; }
+      .hero { height:340px; min-height:340px; }
+      .slide { background-position:62% center; }
+      .slide::before { background:linear-gradient(90deg,rgba(11,61,74,.94),rgba(11,61,74,.76) 48%,rgba(11,61,74,.12)); }
+      .slide-content { left:22px; right:18px; max-width:75%; }
+      .slide h1 { font-size:34px; }
+      .slide p { font-size:13px; max-width:260px; }
+      .slide-arrow { width:32px; height:32px; }
+      .slide-arrow.prev { left:7px; } .slide-arrow.next { right:7px; }
+      .search-wrap { padding:24px 14px 30px; }
+      .search-card { padding:22px 17px; }
+      .search-heading h2 { font-size:22px; }
+      .search-grid { grid-template-columns:1fr; gap:13px; }
+      .field select { height:50px; font-size:15px; }
+      .section { padding:48px 22px; }
+      .who-grid { grid-template-columns:1fr; gap:30px; }
+      .who-image, .who-image img { min-height:220px; max-height:260px; }
+      .who-copy p { font-size:15px; }
+      .tabs { gap:0; justify-content:space-between; }
+      .tab { padding:11px 8px; font-size:13px; }
+      .future-section { min-height:160px; padding:25px 22px; }
+      .contact-section { padding:48px 18px 0; }
+      .contact-grid { grid-template-columns:1fr; gap:18px; }
+      .address-card { min-height:260px; padding:26px 20px; }
+      .map-card, .map-card iframe { min-height:280px; }
+      footer { margin-top:42px; padding:22px 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="loader" id="loader" aria-label="Loading website">
+    <div class="loader-inner">
+      <div class="paper"><span class="draw-line"></span><span class="pen"></span></div>
+      <div class="loader-title">Manjunath International School</div>
+      <div class="loader-sub">Learn · Grow · Achieve</div>
+    </div>
+  </div>
+
+  <div class="topbar">
+    <div class="top-details">
+      <span><b>☎</b> +91 XXXXX XXXXX</span>
+      <span><b>✉</b> info@school.edu</span>
+      <span><b>⌖</b> School location</span>
+    </div>
+    <div class="socials"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="Instagram">◎</a></div>
+  </div>
+
+  <header>
+    <div class="brandbar">
+      <div class="brandmark" aria-label="School logo placeholder">MIS</div>
+      <div>
+        <div class="brand-name">MANJUNATH INTERNATIONAL SCHOOLS</div>
+        <div class="brand-tag">Learn · Grow · Achieve</div>
+      </div>
+    </div>
+    <nav class="actionbar" aria-label="Quick actions">
+      <button class="action" id="shareBtn"><span class="symbol">♧</span><span>Share</span></button>
+      <button class="action" id="loginBtn"><span class="symbol">♙</span><span>Login</span></button>
+      <button class="action" id="moreBtn" aria-expanded="false"><span class="symbol">☰</span><span>More</span></button>
+    </nav>
+    <div class="menu-panel" id="menuPanel">
+      <a href="#home">Home</a><a href="#who">Who We Are</a><a href="#custom">Our Content</a><a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-label="School image slideshow">
+      <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85')">
+        <div class="slide-content">
+          <div class="eyebrow">Welcome to</div>
+          <h1>Manjunath <em>International School</em></h1>
+          <p>Inspiring young minds through learning, creativity and opportunity.</p>
+          <a class="primary-btn" href="#who">Discover Our School <span>→</span></a>
+        </div>
+      </div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1800&q=85')">
+        <div class="slide-content">
+          <div class="eyebrow">Learning for life</div>
+          <h1>Curiosity Today. <em>Confidence Tomorrow.</em></h1>
+          <p>A welcoming place where every learner can explore, grow and achieve.</p>
+          <a class="primary-btn" href="#who">Explore More <span>→</span></a>
+        </div>
+      </div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1800&q=85')">
+        <div class="slide-content">
+          <div class="eyebrow">A brighter future</div>
+          <h1>Knowledge. <em>Values. Possibility.</em></h1>
+          <p>Building a strong foundation for tomorrow's thinkers and leaders.</p>
+          <a class="primary-btn" href="#contact">Get in Touch <span>→</span></a>
+        </div>
+      </div>
+      <button class="slide-arrow prev" id="prevSlide" aria-label="Previous slide">‹</button>
+      <button class="slide-arrow next" id="nextSlide" aria-label="Next slide">›</button>
+      <div class="slider-controls" id="sliderDots">
+        <button class="dot active" aria-label="Show slide 1"></button>
+        <button class="dot" aria-label="Show slide 2"></button>
+        <button class="dot" aria-label="Show slide 3"></button>
+      </div>
+      <div class="wave"></div>
+    </section>
+
+    <section class="search-wrap" aria-label="Find a school demo search">
+      <div class="search-card">
+        <div class="search-heading">
+          <h2>Find Your School</h2>
+          <p>Select the details below to explore school information.</p>
+        </div>
+        <form id="schoolSearch">
+          <div class="search-grid">
+            <div class="field"><label for="board">BOARD</label><select id="board"><option value="">Select Board</option></select></div>
+            <div class="field"><label for="state">STATE</label><select id="state"><option value="">Select State</option></select></div>
+            <div class="field"><label for="city">CITY</label><select id="city"><option value="">Select City</option></select></div>
+            <div class="field"><label for="branch">BRANCH</label><select id="branch"><option value="">Select Branch</option></select></div>
+          </div>
+          <div class="search-submit"><button class="primary-btn" type="submit"><span>⌕</span> FIND SCHOOL</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="who">
+      <div class="section-inner who-grid">
+        <div class="who-image">
+          <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1000&q=85" alt="Teacher guiding students in a classroom">
+        </div>
+        <div class="who-copy">
+          <div class="tabs" role="tablist" aria-label="About the school">
+            <button class="tab active" role="tab" aria-selected="true" data-tab="whoText">WHO WE ARE</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="missionText">MISSION</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="managementText">MANAGEMENT</button>
+          </div>
+          <div class="tab-content" id="tabContent" role="tabpanel">
+            <div class="section-kicker">About our school</div>
+            <h2>Shaping a Brighter Tomorrow</h2>
+            <p>Manjunath International School is committed to creating a supportive learning environment where students can build knowledge, confidence and character. Add your school's introduction here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intentionally empty: add your own next section content here later. -->
+    <section class="future-section" id="custom" aria-label="Space reserved for your content">
+      <div class="future-inner"></div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="contact-grid">
+        <div class="address-card">
+          <div class="address-icon">⌖</div>
+          <h3>Manjunath International School</h3>
+          <p>School address will be added here.</p>
+          <p>City, State, PIN code</p>
+          <p>Phone: +91 XXXXX XXXXX</p>
+          <p>Email: info@school.edu</p>
+        </div>
+        <div class="map-card">
+          <iframe title="Demo Google Maps location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=India&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><p>© <span id="year"></span> <strong>Manjunath International School</strong>. All Rights Reserved.</p></footer>
+
+  <script>
+    // Pen-and-paper loader: brief intro, then reveal the page.
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('loader').classList.add('hide'), 1700);
+    });
+
+    // Hero slideshow: automatic rotation plus arrows and pagination dots.
+    const slides = [...document.querySelectorAll('.slide')];
+    const dots = [...document.querySelectorAll('.dot')];
+    let currentSlide = 0;
+    let slideTimer;
+    function showSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === currentSlide));
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+    }
+    function restartTimer() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => showSlide(currentSlide + 1), 5500);
+    }
+    document.getElementById('prevSlide').addEventListener('click', () => { showSlide(currentSlide - 1); restartTimer(); });
+    document.getElementById('nextSlide').addEventListener('click', () => { showSlide(currentSlide + 1); restartTimer(); });
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { showSlide(i); restartTimer(); }));
+    restartTimer();
+
+    // About tabs.
+    const tabContent = {
+      whoText: `<div class="section-kicker">About our school</div><h2>Shaping a Brighter Tomorrow</h2><p>Manjunath International School is committed to creating a supportive learning environment where students can build knowledge, confidence and character. Add your school's introduction here.</p>`,
+      missionText: `<div class="section-kicker">Our purpose</div><h2>Our Mission</h2><p>Add your school's mission statement here. This space is ready for your own content.</p>`,
+      managementText: `<div class="section-kicker">Our leadership</div><h2>Our Management</h2><p>Add information about the school's management, leadership team or governing body here.</p>`
+    };
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(item => {
+          item.classList.remove('active');
+          item.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        document.getElementById('tabContent').innerHTML = tabContent[tab.dataset.tab];
+      });
+    });
+
+    // Demo-only search: dropdowns intentionally have no data yet.
+    document.getElementById('schoolSearch').addEventListener('submit', event => {
+      event.preventDefault();
+      alert('Demo search only. Board, State, City and Branch options can be connected when your school data is ready.');
+    });
+
+    // More menu and simple share/login demo actions.
+    const moreBtn = document.getElementById('moreBtn');
+    moreBtn.addEventListener('click', () => {
+      const panel = document.getElementById('menuPanel');
+      const opened = panel.classList.toggle('open');
+      moreBtn.setAttribute('aria-expanded', String(opened));
+    });
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      if (navigator.share) {
+        try { await navigator.share({ title: document.title, url: location.href }); } catch (e) {}
+      } else {
+        alert('Share this website using your browser menu.');
+      }
+    });
+    document.getElementById('loginBtn').addEventListener('click', () => alert('Login page can be connected later.'));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
