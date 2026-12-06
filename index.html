@@ -50,20 +50,40 @@
     }
     .brand-name { font:700 clamp(18px,2.4vw,27px)/1.05 Georgia,serif; letter-spacing:.3px; }
     .brand-tag { color:#c9eaf1; font:italic 12px Georgia,serif; margin-top:5px; }
-    .actionbar {
-      background:var(--orange); color:white; min-height:74px; display:flex; justify-content:flex-end;
-      align-items:center; gap:clamp(22px,7vw,76px); padding:9px max(5vw,22px);
+    /* Navbar replacing old actionbar */
+    .navbar {
+      background:var(--orange); color:white; min-height:52px; display:flex;
+      align-items:center; justify-content:flex-end;
+      gap:4px; padding:0 max(4vw,18px);
     }
-    .action {
-      min-width:64px; display:flex; flex-direction:column; align-items:center; gap:3px;
-      background:none; border:0; color:white; cursor:pointer; font-size:14px;
+    .nav-link {
+      color:white; font-size:13px; font-weight:700; letter-spacing:.3px;
+      padding:14px 16px; border:0; background:none; cursor:pointer;
+      position:relative; white-space:nowrap; transition:color .18s;
     }
-    .action .symbol { font-size:27px; line-height:1.1; }
-    .menu-panel {
-      display:none; background:#fff; padding:14px 5vw; border-bottom:1px solid var(--line);
-      justify-content:flex-end; gap:24px; font-size:14px; font-weight:650;
+    .nav-link::after {
+      content:""; position:absolute; left:16px; right:16px; bottom:10px;
+      height:2px; background:white; opacity:0; transform:scaleX(0);
+      transition:opacity .18s, transform .18s;
     }
-    .menu-panel.open { display:flex; }
+    .nav-link:hover::after { opacity:.7; transform:scaleX(1); }
+    .nav-link:hover { color:#ffe9d4; }
+    /* Floating pill buttons */
+    .float-btns {
+      position:fixed; bottom:28px; right:24px; z-index:90;
+      display:flex; flex-direction:column; gap:12px; align-items:flex-end;
+    }
+    .float-pill {
+      display:inline-flex; align-items:center; gap:10px;
+      border:0; border-radius:50px; padding:13px 22px;
+      font:700 14px/1 Inter,sans-serif; cursor:pointer; color:#fff;
+      box-shadow:0 6px 22px rgba(0,0,0,.22); transition:transform .18s, box-shadow .18s;
+      text-decoration:none; white-space:nowrap;
+    }
+    .float-pill:hover { transform:translateY(-3px); box-shadow:0 10px 28px rgba(0,0,0,.28); }
+    .float-pill.wa { background:#25D366; }
+    .float-pill.admission { background:var(--orange); }
+    .float-pill svg { flex-shrink:0; }
     /* Compact, half-page carousel */
     .hero {
       position:relative; height:clamp(390px, 55vh, 540px); min-height:390px; overflow:hidden;
@@ -193,10 +213,10 @@
       .brandmark { width:52px; height:52px; flex-basis:52px; }
       .brand-name { font-size:18px; max-width:250px; }
       .brand-tag { font-size:11px; }
-      .actionbar { min-height:68px; gap:0; justify-content:space-around; padding:8px 10px; }
-      .action { flex:1; font-size:13px; }
-      .action .symbol { font-size:25px; }
-      .menu-panel { justify-content:space-around; flex-wrap:wrap; gap:14px; }
+      .navbar { gap:0; justify-content:space-around; padding:0 6px; min-height:46px; }
+      .nav-link { font-size:11px; padding:12px 8px; letter-spacing:0; }
+      .float-btns { bottom:20px; right:14px; }
+      .float-pill { padding:11px 16px; font-size:13px; gap:8px; }
       .hero { height:370px; min-height:370px; }
       .slide { background-position:62% center; }
       .slide::before { background:linear-gradient(90deg,rgba(11,61,74,.94),rgba(11,61,74,.76) 48%,rgba(11,61,74,.12)); }
@@ -240,12 +260,16 @@
 
   <div class="topbar">
     <div class="top-details">
-      <span><b>☎</b> <a href="tel:+917622072747">+91 76220 72747</a></span>
-      <span><b>✉</b> <a href="mailto:aspaneducationfoundation@gmail.com">aspaneducationfoundation@gmail.com</a></span>
+      <span style="display:flex;align-items:center;gap:5px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="var(--gold)" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> <a href="tel:+917622072747">+91 76220 72747</a></span>
+      <span style="display:flex;align-items:center;gap:5px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="var(--gold)" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg> <a href="mailto:aspaneducationfoundation@gmail.com">aspaneducationfoundation@gmail.com</a></span>
     </div>
     <div class="socials">
-      <a href="https://youtube.com/@aspan343?si=hGpvd24rFFuzaJ4w" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
-      <a href="https://www.instagram.com/aspan_21/" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+      <a href="https://youtube.com/@aspan343?si=hGpvd24rFFuzaJ4w" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--gold)" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/aspan_21/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--gold)" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+      </a>
     </div>
   </div>
 
@@ -257,14 +281,12 @@
         <div class="brand-tag">Nurture · Inspire · Excel</div>
       </div>
     </div>
-    <nav class="actionbar" aria-label="Quick actions">
-      <button class="action" id="shareBtn"><span class="symbol">♧</span><span>Share</span></button>
-      <button class="action" id="loginBtn"><span class="symbol">♙</span><span>Login</span></button>
-      <button class="action" id="moreBtn" aria-expanded="false"><span class="symbol">☰</span><span>More</span></button>
+    <nav class="navbar" aria-label="Site navigation">
+      <a class="nav-link" href="#home">Home</a>
+      <a class="nav-link" href="#who">About Us</a>
+      <a class="nav-link" href="#custom">Our Schools</a>
+      <a class="nav-link" href="#contact">Contact</a>
     </nav>
-    <div class="menu-panel" id="menuPanel">
-      <a href="#home">Home</a><a href="#who">About Us</a><a href="#custom">Our Schools</a><a href="#contact">Contact</a>
-    </div>
   </header>
 
   <main>
@@ -365,32 +387,32 @@
         </div>
         <div class="highlights-grid">
           <div class="highlight-card">
-            <div class="hi-icon">🏫</div>
+            <div class="hi-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="var(--teal)" xmlns="http://www.w3.org/2000/svg"><path d="M12 3L1 9l4 2.18V17h2v-4.82l1 .55V17c0 1.1 1.79 3 4 3s4-1.9 4-3v-4.27l3 1.64v-1.1L12 3zM5.19 9L12 5.3 18.81 9 12 12.7 5.19 9zm8.81 8c0 .5-1.03 1-2 1s-2-.5-2-1v-3.1l2 1.1 2-1.1V17z"/></svg></div>
             <h3>English-Medium Primary Education</h3>
             <p>Manejwala International School offers Classes 1 through 5 in English medium with a structured, NEP 2020-aligned curriculum. With the largest enrolment in Class 1 and Class 2, we lay a strong foundation right from the start.</p>
           </div>
           <div class="highlight-card">
-            <div class="hi-icon">🌱</div>
+            <div class="hi-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="var(--teal)" xmlns="http://www.w3.org/2000/svg"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20c4 0 4-2 8-2s4 2 8 2v-2c-4 0-4-2-8-2-.57 0-1.07.03-1.54.09L17 8zm-5.5-4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg></div>
             <h3>Oxbridge Kindergarten</h3>
             <p>Our pre-primary wing provides a joyful, play-based environment for nursery-age children — building early literacy, numeracy, motor skills and social confidence before formal schooling begins.</p>
           </div>
           <div class="highlight-card">
-            <div class="hi-icon">📚</div>
+            <div class="hi-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="var(--teal)" xmlns="http://www.w3.org/2000/svg"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg></div>
             <h3>NEP 2020 & NCF-Aligned Teaching</h3>
             <p>Our teachers participate in ongoing professional development workshops covering the National Education Policy (NEP 2020), National Curriculum Framework (NCF), modern classroom management and innovative teaching methodologies.</p>
           </div>
           <div class="highlight-card">
-            <div class="hi-icon">🏆</div>
+            <div class="hi-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="var(--teal)" xmlns="http://www.w3.org/2000/svg"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H8v2h8v-2h-3v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg></div>
             <h3>Award-Winning Student Achievement</h3>
             <p>Our students have competed and excelled at Cluster, Block and Taluka-level events — including winning <strong>1st rank in three project categories</strong> at the CRC-level Mathematics, Science & Environment Exhibition, and representing the school at the District-Level Space Quiz.</p>
           </div>
           <div class="highlight-card">
-            <div class="hi-icon">🎓</div>
+            <div class="hi-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="var(--teal)" xmlns="http://www.w3.org/2000/svg"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 2c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.14-7-7 3.14-7 7-7zm-1 3v5l4.28 2.54.72-1.21-3.5-2.08V8h-1.5z"/><path d="M12 1L3 5v2h18V5z"/></svg></div>
             <h3>Values-Based Education</h3>
             <p>Aspan Education Foundation integrates Islamic values with world-class academics — producing students who are intellectually curious, morally grounded and civic-minded. We observe Sir Syed Day, Viksit Bharat 2047 events and more.</p>
           </div>
           <div class="highlight-card">
-            <div class="hi-icon">🎉</div>
+            <div class="hi-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="var(--teal)" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg></div>
             <h3>Community & Co-Curricular Events</h3>
             <p>From Happy Hive civic ceremonies to fire safety drills, early-learning theme days, elocution and drawing contests — our campus buzzes with enriching activities that develop well-rounded, confident young citizens.</p>
           </div>
@@ -401,25 +423,49 @@
     <section class="contact-section" id="contact">
       <div class="contact-grid">
         <div class="address-card">
-          <div class="address-icon">🏫</div>
+          <div class="address-icon">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="var(--teal)" xmlns="http://www.w3.org/2000/svg"><path d="M12 3L1 9l4 2.18V17h2v-4.82l1 .55V17c0 1.1 1.79 3 4 3s4-1.9 4-3v-4.27l3 1.64v-1.1L12 3zm0 2.3L18.81 9 12 12.7 5.19 9 12 5.3zM14 17c0 .5-1.03 1-2 1s-2-.5-2-1v-3.1l2 1.1 2-1.1V17z"/></svg>
+          </div>
           <h3>Our Schools, Anand, Gujarat</h3>
           <p><strong>Manejwala International School</strong></p>
           <p>Classes 1–5 · English Medium · Co-Educational</p>
-          <p style="margin-top:14px;"><strong>Oxbridge Kindergarten</strong></p>
-          <p>Pre-Primary · Nursery & Early Childhood</p>
-          <p style="margin-top:14px; color:var(--teal);"><strong>☎</strong> <a href="tel:+917622072747" style="color:var(--teal);">+91 76220 72747</a></p>
-          <p><strong>✉</strong> <a href="mailto:aspaneducationfoundation@gmail.com" style="color:var(--teal); font-size:13px;">aspaneducationfoundation@gmail.com</a></p>
+          <p style="margin-top:10px;"><strong>Oxbridge Kindergarten</strong></p>
+          <p>Pre-Primary · Nursery &amp; Early Childhood</p>
+          <p style="margin-top:14px; display:flex; align-items:flex-start; gap:7px; justify-content:center;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="var(--orange)" style="margin-top:2px;flex-shrink:0"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <span>Opp. Sukun Party Plote, Ismaile Nagar,<br>Gamdi, Anand, Gujarat 388001</span>
+          </p>
+          <p style="display:flex;align-items:center;gap:6px;justify-content:center;margin-top:10px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--teal)"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            <a href="tel:+917622072747" style="color:var(--teal);">+91 76220 72747</a>
+          </p>
+          <p style="display:flex;align-items:center;gap:6px;justify-content:center;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--teal)"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <a href="mailto:aspaneducationfoundation@gmail.com" style="color:var(--teal);font-size:12px;">aspaneducationfoundation@gmail.com</a>
+          </p>
         </div>
-        <div class="map-card map-placeholder" aria-label="Map location placeholder">
-          <div>
-            <div class="address-icon">⌖</div>
-            <strong>Google Maps location</strong>
-            <p>Share the organisation's address or map link to add the correct location.</p>
-          </div>
+        <div class="map-card" aria-label="School location on Google Maps">
+          <iframe
+            src="https://maps.google.com/maps?q=Opp+Sukun+Party+Plote+Ismaile+Nagar+Gamdi+Anand+Gujarat+388001&output=embed"
+            width="100%" height="100%" style="border:0;min-height:300px;display:block;" allowfullscreen
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Manejwala International School location"></iframe>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- Floating pill buttons -->
+  <div class="float-btns" aria-label="Quick contact">
+    <a class="float-pill wa" href="https://wa.me/917622072747" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+    <a class="float-pill admission" href="#ADMISSION_FORM_LINK" target="_blank" rel="noopener" aria-label="Apply for admission">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2 5 5h-5V4zM8 17v-1h8v1H8zm0-3v-1h8v1H8zm0-3V9.5h3V11H8z"/></svg>
+      Apply for Admission
+    </a>
+  </div>
 
   <footer><p>© <span id="year"></span> <strong>Aspan Education Foundation</strong>. All Rights Reserved.</p></footer>
 
@@ -472,21 +518,8 @@
       alert('Demo search only. Board, State, City and Branch options can be connected when your school data is ready.');
     });
 
-    // More menu and simple share/login demo actions.
-    const moreBtn = document.getElementById('moreBtn');
-    moreBtn.addEventListener('click', () => {
-      const panel = document.getElementById('menuPanel');
-      const opened = panel.classList.toggle('open');
-      moreBtn.setAttribute('aria-expanded', String(opened));
-    });
-    document.getElementById('shareBtn').addEventListener('click', async () => {
-      if (navigator.share) {
-        try { await navigator.share({ title: document.title, url: location.href }); } catch (e) {}
-      } else {
-        alert('Share this website using your browser menu.');
-      }
-    });
-    document.getElementById('loginBtn').addEventListener('click', () => alert('Login page can be connected later.'));
+    // Admission button: replace #ADMISSION_FORM_LINK with the actual Google Form URL when ready.
+    // e.g. document.querySelector('.float-pill.admission').href = 'https://forms.gle/xxxx';
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
