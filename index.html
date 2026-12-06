@@ -40,9 +40,8 @@
       display:flex; align-items:center; gap:14px;
     }
     .brandmark {
-      width:54px; height:54px; flex:0 0 54px; border:2px solid var(--gold); border-radius:50%;
-      display:grid; place-items:center; color:var(--gold); font-family:Georgia,serif; font-size:21px;
-      background:rgba(255,255,255,.06);
+      width:66px; height:66px; flex:0 0 66px; border:2px solid var(--gold); border-radius:50%;
+      display:block; object-fit:cover; background:rgba(255,255,255,.06);
     }
     .brand-name { font:700 clamp(18px,2.4vw,27px)/1.05 Georgia,serif; letter-spacing:.3px; }
     .brand-tag { color:#c9eaf1; font:italic 12px Georgia,serif; margin-top:5px; }
@@ -62,7 +61,7 @@
     .menu-panel.open { display:flex; }
     /* Compact, half-page carousel */
     .hero {
-      position:relative; height: min(52vh, 490px); min-height:300px; overflow:hidden;
+      position:relative; height:clamp(390px, 55vh, 540px); min-height:390px; overflow:hidden;
       background:var(--teal); isolation:isolate;
     }
     .slide {
@@ -76,12 +75,12 @@
     }
     .slide-content {
       position:absolute; left:max(6vw,24px); top:50%; transform:translateY(-50%); z-index:2;
-      max-width:520px; color:white; padding:16px 0;
+      width:min(760px, 76%); max-width:760px; color:white; padding:18px 0 38px;
     }
     .eyebrow { color:var(--gold); font-size:12px; font-weight:800; letter-spacing:2px; text-transform:uppercase; }
-    .slide h1 { font:700 clamp(34px,5vw,60px)/1.03 Georgia,serif; margin:12px 0; max-width:550px; }
+    .slide h1 { font:700 clamp(38px,4.4vw,70px)/1.02 Georgia,serif; margin:10px 0 14px; max-width:740px; }
     .slide h1 em { color:var(--gold); font-style:normal; }
-    .slide p { color:#e5f2f3; font-size:clamp(14px,1.5vw,17px); line-height:1.55; max-width:410px; }
+    .slide p { color:#e5f2f3; font-size:clamp(14px,1.5vw,18px); line-height:1.5; max-width:520px; margin:0 0 8px; }
     .primary-btn {
       display:inline-flex; align-items:center; gap:12px; border:0; border-radius:30px;
       padding:12px 22px; margin-top:10px; background:var(--orange); color:#fff;
@@ -157,6 +156,9 @@
     .address-card p { color:#647178; line-height:1.8; margin:5px 0; }
     .map-card { min-height:300px; border-radius:8px; overflow:hidden; background:#dfe9e9; border:1px solid var(--line); }
     .map-card iframe { width:100%; height:100%; min-height:300px; border:0; display:block; filter:saturate(.8); }
+    .map-placeholder { display:grid; place-items:center; text-align:center; padding:30px; color:var(--teal); background:linear-gradient(135deg,#e7f2f5,#f7f4e9); }
+    .map-placeholder .address-icon { margin:0 0 10px; }
+    .map-placeholder p { max-width:320px; margin:10px auto 0; color:var(--muted); line-height:1.6; }
     footer { margin-top:62px; background:var(--teal); color:white; padding:24px 5vw; text-align:center; }
     footer p { margin:0; font-size:13px; color:#d7e8eb; }
     footer strong { color:var(--gold); }
@@ -183,19 +185,20 @@
     @media (max-width:760px) {
       .topbar { display:none; }
       .brandbar { padding:13px 17px; min-height:78px; }
-      .brandmark { width:47px; height:47px; flex-basis:47px; font-size:18px; }
+      .brandmark { width:52px; height:52px; flex-basis:52px; }
       .brand-name { font-size:18px; max-width:250px; }
       .brand-tag { font-size:11px; }
       .actionbar { min-height:68px; gap:0; justify-content:space-around; padding:8px 10px; }
       .action { flex:1; font-size:13px; }
       .action .symbol { font-size:25px; }
       .menu-panel { justify-content:space-around; flex-wrap:wrap; gap:14px; }
-      .hero { height:340px; min-height:340px; }
+      .hero { height:370px; min-height:370px; }
       .slide { background-position:62% center; }
       .slide::before { background:linear-gradient(90deg,rgba(11,61,74,.94),rgba(11,61,74,.76) 48%,rgba(11,61,74,.12)); }
-      .slide-content { left:22px; right:18px; max-width:75%; }
-      .slide h1 { font-size:34px; }
-      .slide p { font-size:13px; max-width:260px; }
+      .slide-content { left:22px; right:18px; width:78%; max-width:78%; top:47%; padding:10px 0 30px; }
+      .slide h1 { font-size:clamp(30px,8vw,38px); line-height:1.02; margin:8px 0 10px; }
+      .slide p { font-size:13px; line-height:1.4; max-width:260px; margin-bottom:5px; }
+      .slide-content .primary-btn { padding:10px 17px; font-size:13px; }
       .slide-arrow { width:32px; height:32px; }
       .slide-arrow.prev { left:7px; } .slide-arrow.next { right:7px; }
       .search-wrap { padding:24px 14px 30px; }
@@ -213,7 +216,7 @@
       .contact-section { padding:48px 18px 0; }
       .contact-grid { grid-template-columns:1fr; gap:18px; }
       .address-card { min-height:260px; padding:26px 20px; }
-      .map-card, .map-card iframe { min-height:280px; }
+      .map-card, .map-card iframe { min-height:240px; }
       footer { margin-top:42px; padding:22px 16px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -232,18 +235,20 @@
 
   <div class="topbar">
     <div class="top-details">
-      <span><b>☎</b> +91 XXXXX XXXXX</span>
-      <span><b>✉</b> info@school.edu</span>
-      <span><b>⌖</b> School location</span>
+      <span><b>☎</b> <a href="tel:+917622072747">+91 76220 72747</a></span>
+      <span><b>✉</b> <a href="mailto:aspaneducationfoundation@gmail.com">aspaneducationfoundation@gmail.com</a></span>
     </div>
-    <div class="socials"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="Instagram">◎</a></div>
+    <div class="socials">
+      <a href="https://youtube.com/@aspan343?si=hGpvd24rFFuzaJ4w" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
+      <a href="https://www.instagram.com/aspan_21/" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+    </div>
   </div>
 
   <header>
     <div class="brandbar">
-      <div class="brandmark" aria-label="School logo placeholder">MIS</div>
+      <img class="brandmark" src="https://raw.githubusercontent.com/vohraadnan11/AspanV2/f12820405b74c0b92d29e8e408ae294b82f1a16e/photos/WhatsApp%20Image%202026-12-06%20at%206.40.46%20PM.jpeg" alt="Aspan Education Foundation logo">
       <div>
-        <div class="brand-name">Aspan Education Foundation</div>
+        <div class="brand-name">ASPAN EDUCATION FOUNDATION</div>
         <div class="brand-tag">Learn · Grow · Achieve</div>
       </div>
     </div>
@@ -259,6 +264,7 @@
 
   <main>
     <section class="hero" id="home" aria-label="School image slideshow">
+      <!-- SLIDESHOW 1 IMAGE: replace this URL to change the first slide. -->
       <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85')">
         <div class="slide-content">
           <div class="eyebrow">Welcome to</div>
@@ -267,6 +273,8 @@
           <a class="primary-btn" href="#who">Discover Our School <span>→</span></a>
         </div>
       </div>
+      <!-- SLIDESHOW 2 IMAGE: replace this URL to change the second slide. -->
+      <!-- SLIDESHOW 3 IMAGE: replace this URL to change the third slide. -->
       <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1800&q=85')">
         <div class="slide-content">
           <div class="eyebrow">Learning for life</div>
@@ -340,15 +348,18 @@
       <div class="contact-grid">
         <div class="address-card">
           <div class="address-icon">⌖</div>
-          <h3>Aspan Education Foundation</h3>
-          <p>School address will be added here.</p>
-          <p>City, State, PIN code</p>
-          <p>Phone: +91 XXXXX XXXXX</p>
-          <p>Email: info@school.edu</p>
+          <h3>Registration Details</h3>
+          <p><strong>CIN:</strong> U85300GJ2022NPL130878</p>
+          <p>ROC Ahmedabad</p>
+          <p><strong>NGO Darpan ID:</strong></p>
+          <p>GJ/2024/0434535</p>
         </div>
-        <div class="map-card">
-          <iframe title="Demo Google Maps location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=India&output=embed"></iframe>
+        <div class="map-card map-placeholder" aria-label="Map location placeholder">
+          <div>
+            <div class="address-icon">⌖</div>
+            <strong>Google Maps location</strong>
+            <p>Share the organisation's address or map link to add the correct location.</p>
+          </div>
         </div>
       </div>
     </section>
