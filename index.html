@@ -3,13 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0B3D4A">
-  <title>Aspan Education Foundation | Manejwala International School & Oxbridge Kindergarten, Anand</title>
-  <meta name="description" content="Aspan Education Foundation operates Manejwala International School (Classes 1–5, English medium) and Oxbridge Kindergarten in Anand, Gujarat — blending academic excellence with values-based education.">
-  <meta name="keywords" content="Manejwala International School, Oxbridge Kindergarten, Aspan Education Foundation, English medium school Anand, primary school Anand Gujarat, NEP 2020 school, kindergarten Anand">
-  <meta property="og:title" content="Aspan Education Foundation | Manejwala International School & Oxbridge Kindergarten">
-  <meta property="og:description" content="Nurturing curious minds in Anand, Gujarat through quality English-medium primary education and a caring pre-primary environment.">
-  <meta property="og:type" content="website">
+
+  <!-- ============================================================
+       ★  SEO & SITE SETTINGS — edit everything in this block  ★
+       ============================================================ -->
+  <script>
+    const SITE = {
+      /* Tab title shown in browser */
+      title: "Aspan Education Foundation | Manejwala International School & Oxbridge Kindergarten, Anand",
+
+      /* Short title used for social sharing cards (keep under ~60 chars) */
+      ogTitle: "Aspan Education Foundation | Manejwala International School & Oxbridge Kindergarten",
+
+      /* One-sentence description for Google search snippet (keep under 160 chars) */
+      description: "Aspan Education Foundation operates Manejwala International School (Classes 1–5, English medium) and Oxbridge Kindergarten in Anand, Gujarat — blending academic excellence with values-based education.",
+
+      /* Description shown when someone shares the link on WhatsApp / social media */
+      ogDescription: "Nurturing curious minds in Anand, Gujarat through quality English-medium primary education and a caring pre-primary environment.",
+
+      /* Comma-separated keywords for search engines */
+      keywords: "Manejwala International School, Oxbridge Kindergarten, Aspan Education Foundation, English medium school Anand, primary school Anand Gujarat, NEP 2020 school, kindergarten Anand",
+
+      /* Full URL of the site (no trailing slash) — used for og:url */
+      siteUrl: "https://aefanand.com",
+
+      /* Full URL of the image shown when shared on social media (1200×630 px recommended) */
+      ogImage: "",
+
+      /* Favicon: paste a full image URL, or use a data:image/... URI, or leave "" to skip */
+      favicon: "",
+
+      /* Browser address-bar colour on mobile Chrome */
+      themeColor: "#0B3D4A",
+
+      /* Author / copyright name shown in footer */
+      author: "Aspan Education Foundation",
+    };
+
+    /* — Apply settings — do not edit below this line — */
+    document.addEventListener("DOMContentLoaded", () => {
+      document.title = SITE.title;
+    });
+    /* Inject remaining tags before first paint */
+    (function() {
+      const h = document.head;
+      const m = (attrs) => { const t = document.createElement("meta"); Object.entries(attrs).forEach(([k,v]) => t.setAttribute(k,v)); h.appendChild(t); };
+      const l = (attrs) => { const t = document.createElement("link"); Object.entries(attrs).forEach(([k,v]) => t.setAttribute(k,v)); h.appendChild(t); };
+      m({ name:"description",         content: SITE.description });
+      m({ name:"keywords",            content: SITE.keywords });
+      m({ name:"author",              content: SITE.author });
+      m({ name:"theme-color",         content: SITE.themeColor });
+      m({ property:"og:type",         content: "website" });
+      m({ property:"og:title",        content: SITE.ogTitle });
+      m({ property:"og:description",  content: SITE.ogDescription });
+      m({ property:"og:url",          content: SITE.siteUrl });
+      m({ name:"twitter:card",        content: "summary_large_image" });
+      m({ name:"twitter:title",       content: SITE.ogTitle });
+      m({ name:"twitter:description", content: SITE.ogDescription });
+      if (SITE.ogImage)  { m({ property:"og:image", content: SITE.ogImage }); m({ name:"twitter:image", content: SITE.ogImage }); }
+      if (SITE.favicon)  { l({ rel:"icon", href: SITE.favicon }); l({ rel:"apple-touch-icon", href: SITE.favicon }); }
+    })();
+  </script>
+  <!-- ============================================================
+       End of SEO Settings
+       ============================================================ -->
   <style>
     :root {
       --teal: #0B3D4A;
@@ -187,26 +244,9 @@
     footer { margin-top:62px; background:var(--teal); color:white; padding:24px 5vw; text-align:center; }
     footer p { margin:0; font-size:13px; color:#d7e8eb; }
     footer strong { color:var(--gold); }
-    /* Pen and paper intro loader */
-    .loader {
-      position:fixed; inset:0; z-index:99; background:var(--teal); display:grid; place-items:center;
-      transition:opacity .55s ease, visibility .55s ease;
-    }
-    .loader.hide { opacity:0; visibility:hidden; }
-    .loader-inner { text-align:center; color:white; }
-    .paper {
-      width:160px; height:112px; margin:0 auto 20px; background:var(--cream); border-radius:4px;
-      box-shadow:0 12px 30px rgba(0,0,0,.2); position:relative; transform:rotate(-5deg);
-      display:grid; place-items:center; overflow:hidden;
-    }
-    .paper::before { content:""; position:absolute; left:18px; right:18px; top:27px; height:1px; background:#d7e1df; box-shadow:0 18px #d7e1df,0 36px #d7e1df; }
-    .draw-line { position:absolute; width:75px; height:38px; border:3px solid var(--orange); border-left-color:transparent; border-bottom-color:transparent; border-radius:50%; transform:rotate(15deg); animation:draw 1.5s ease-in-out infinite; }
-    .pen { position:absolute; width:9px; height:65px; background:var(--gold); border-radius:5px; top:16px; left:80px; transform:rotate(35deg); transform-origin:bottom center; animation:write 1.5s ease-in-out infinite; box-shadow:inset -2px 0 rgba(0,0,0,.18); }
-    .pen::after { content:""; position:absolute; bottom:-7px; left:1px; border-left:3px solid transparent; border-right:3px solid transparent; border-top:8px solid #d8dce0; }
-    .loader-title { font:700 18px Georgia,serif; letter-spacing:.4px; }
-    .loader-sub { color:#c8e4e9; font-size:11px; margin-top:6px; letter-spacing:2px; text-transform:uppercase; }
-    @keyframes write { 0%,100% { transform:translate(0,0) rotate(35deg); } 50% { transform:translate(-14px,8px) rotate(25deg); } }
-    @keyframes draw { 0% { clip-path:inset(0 100% 0 0); } 100% { clip-path:inset(0 0 0 0); } }
+    /* Page fade-in on load */
+    body { animation: pageFade .4s ease both; }
+    @keyframes pageFade { from { opacity:0; } to { opacity:1; } }
     @media (max-width:760px) {
       .topbar { display:none; }
       .brandbar { padding:13px 17px; min-height:78px; }
@@ -250,14 +290,6 @@
   </style>
 </head>
 <body>
-  <div class="loader" id="loader" aria-label="Loading website">
-    <div class="loader-inner">
-      <div class="paper"><span class="draw-line"></span><span class="pen"></span></div>
-      <div class="loader-title">Aspan Education Foundation</div>
-      <div class="loader-sub">Nurture · Inspire · Excel</div>
-    </div>
-  </div>
-
   <div class="topbar">
     <div class="top-details">
       <span style="display:flex;align-items:center;gap:5px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="var(--gold)" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> <a href="tel:+917622072747">+91 76220 72747</a></span>
@@ -470,11 +502,6 @@
   <footer><p>© <span id="year"></span> <strong>Aspan Education Foundation</strong>. All Rights Reserved.</p></footer>
 
   <script>
-    // Pen-and-paper loader: brief intro, then reveal the page.
-    window.addEventListener('load', () => {
-      setTimeout(() => document.getElementById('loader').classList.add('hide'), 1700);
-    });
-
     // Hero slideshow: automatic rotation plus arrows and pagination dots.
     const slides = [...document.querySelectorAll('.slide')];
     const dots = [...document.querySelectorAll('.dot')];
