@@ -225,6 +225,50 @@
     /* User-owned future content area: intentionally empty */
     .future-section { min-height:190px; padding:40px 5vw; background:#eaf4f6; border-top:1px solid #d9eaee; border-bottom:1px solid #d9eaee; }
     .future-inner { max-width:1120px; margin:auto; min-height:108px; }
+
+    /* Jobs / Careers section */
+    .aef-careers-section { padding:58px 5vw 68px; background:#eaf4f6; }
+    .aef-careers-card {
+      max-width:1120px; margin:0 auto; display:grid; grid-template-columns:1.5fr .7fr;
+      overflow:hidden; border:1px solid rgba(11,61,74,.12); border-radius:16px;
+      background:#fff; box-shadow:0 12px 32px rgba(11,61,74,.09);
+    }
+    .aef-careers-content { padding:38px 42px; }
+    .aef-careers-kicker { color:#E8701A; font-size:11px; font-weight:800; letter-spacing:2px; }
+    .aef-careers-content h2 { margin:10px 0 12px; color:#0B3D4A; font:700 clamp(25px,3vw,34px)/1.15 Georgia,serif; }
+    .aef-careers-content p { max-width:650px; margin:0; color:#5d686d; font-size:15px; line-height:1.8; }
+    .aef-careers-note { display:flex; align-items:center; gap:10px; margin:20px 0 22px; color:#0B3D4A; font-size:13px; font-weight:700; }
+    .aef-careers-note-icon { color:#E8701A; font-size:20px; }
+    .aef-careers-whatsapp {
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:13px 22px; border-radius:50px; background:#25D366; color:#fff !important;
+      text-decoration:none !important; font-size:14px; font-weight:800;
+      box-shadow:0 5px 16px rgba(37,211,102,.22); transition:transform .2s, box-shadow .2s;
+    }
+    .aef-careers-whatsapp:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(37,211,102,.3); }
+    .aef-careers-side {
+      min-height:270px; padding:30px; display:flex; flex-direction:column;
+      justify-content:center; align-items:center; text-align:center;
+      color:#fff; background:linear-gradient(145deg,#0B3D4A,#12596a);
+      position:relative; overflow:hidden;
+    }
+    .aef-careers-side:before, .aef-careers-side:after {
+      content:""; position:absolute; width:190px; height:190px; border:1px solid rgba(77,184,212,.25);
+      border-radius:50%; right:-65px; top:-65px;
+    }
+    .aef-careers-side:after { width:250px; height:250px; right:-95px; top:-95px; }
+    .aef-careers-symbol { color:#F5A623; font-size:40px; margin-bottom:15px; }
+    .aef-careers-side-title { color:#fff; font:700 24px Georgia,serif; }
+    .aef-careers-side-line { width:48px; height:3px; background:#E8701A; margin:17px auto; }
+    .aef-careers-side-caption { max-width:210px; color:#d7e8eb; font-size:13px; line-height:1.7; }
+    @media(max-width:760px) {
+      .aef-careers-section { padding:38px 18px 48px; }
+      .aef-careers-card { grid-template-columns:1fr; }
+      .aef-careers-content { padding:29px 23px 32px; }
+      .aef-careers-content p { font-size:14px; }
+      .aef-careers-side { min-height:190px; padding:25px; }
+    }
+
     /* Address and map */
     .contact-section { background:var(--cream); padding:70px 5vw 0; }
     .contact-grid { max-width:1120px; margin:auto; display:grid; grid-template-columns:.8fr 1.2fr; gap:28px; align-items:stretch; }
@@ -317,6 +361,7 @@
       <a class="nav-link" href="#home">Home</a>
       <a class="nav-link" href="#who">About Us</a>
       <a class="nav-link" href="#custom">Our Schools</a>
+      <a class="nav-link" href="#careers">Jobs/Careers</a>
       <a class="nav-link" href="#contact">Contact</a>
     </nav>
   </header>
@@ -644,6 +689,41 @@
   
       </div>
     </section>
+
+    <!-- JOBS / CAREERS SECTION -->
+    <section class="aef-careers-section" id="careers" aria-label="Jobs and careers at Aspan Education Foundation">
+      <div class="aef-careers-card">
+        <div class="aef-careers-content">
+          <span class="aef-careers-kicker">JOIN OUR TEAM</span>
+          <h2>Build a Meaningful Career with Us</h2>
+          <p>
+            Be part of an education community that inspires young minds and makes
+            a positive difference. If you are passionate about teaching or supporting
+            education, we would be happy to hear from you.
+          </p>
+          <div class="aef-careers-note">
+            <span class="aef-careers-note-icon">✦</span>
+            <span>Interested in working with Aspan Education Foundation?</span>
+          </div>
+          <a class="aef-careers-whatsapp"
+             href="https://wa.me/917622072747?text=Hello%20Aspan%20Education%20Foundation%2C%20I%20am%20interested%20in%20career%20opportunities%20at%20your%20institution."
+             target="_blank" rel="noopener noreferrer">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413A11.815 11.815 0 0 0 12.05 0z"/>
+            </svg>
+            Apply via WhatsApp
+          </a>
+        </div>
+        <div class="aef-careers-side" aria-hidden="true">
+          <div class="aef-careers-symbol">✦</div>
+          <div class="aef-careers-side-title">Teach. Inspire. Grow.</div>
+          <div class="aef-careers-side-line"></div>
+          <div class="aef-careers-side-caption">Your skills can shape a brighter future.</div>
+        </div>
+      </div>
+    </section>
+    <!-- END JOBS / CAREERS SECTION -->
+
   </main>
 
   <!-- Floating pill buttons -->
