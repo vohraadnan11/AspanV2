@@ -451,7 +451,159 @@
         </div>
       </div>
     </section>
+<!-- ═══════════════════════════════════════════
+     SCHOOL EVENTS SECTION — paste this block
+     ═══════════════════════════════════════════ -->
+<section id="events" aria-label="School Events">
+<style>
+  .events-section { background:#fff; padding:60px max(5vw,24px); }
+  .events-heading { text-align:center; margin-bottom:36px; }
+  .events-heading .ev-kicker { color:#E8630A; font-size:12px; letter-spacing:1.8px; font-weight:800; text-transform:uppercase; display:block; margin-bottom:8px; }
+  .events-heading h2 { color:#0B3D4A; font:700 clamp(24px,3vw,34px)/1.1 Georgia,serif; margin:0; }
 
+  /* Carousel wrapper */
+  .ev-carousel-wrap { position:relative; max-width:860px; margin:0 auto; }
+  .ev-track-outer { overflow:hidden; border-radius:16px; }
+  .ev-track { display:flex; transition:transform .45s cubic-bezier(.4,0,.2,1); will-change:transform; }
+
+  /* Each card */
+  .ev-card { min-width:100%; box-sizing:border-box; background:#fff;
+    border-radius:16px; overflow:hidden;
+    box-shadow:0 8px 32px rgba(11,61,74,.12); display:flex; flex-direction:column; }
+  .ev-card img { width:100%; height:320px; object-fit:cover; display:block; flex-shrink:0; }
+  .ev-card-body { padding:26px 28px 30px; }
+  .ev-tag { display:inline-block; background:#E8630A; color:#fff;
+    font:700 11px/1 sans-serif; letter-spacing:1.2px; text-transform:uppercase;
+    padding:5px 12px; border-radius:20px; margin-bottom:12px; }
+  .ev-card-body h3 { color:#0B3D4A; font:700 20px/1.2 Georgia,serif; margin:0 0 10px; }
+  .ev-card-body p  { color:#5d686d; font-size:14px; line-height:1.8; margin:0; }
+
+  /* Arrow buttons */
+  .ev-arrow { position:absolute; top:50%; transform:translateY(-50%);
+    background:#0B3D4A; color:#fff; border:0; border-radius:50%;
+    width:44px; height:44px; font-size:22px; line-height:44px; text-align:center;
+    cursor:pointer; z-index:5; box-shadow:0 4px 14px rgba(0,0,0,.2);
+    transition:background .18s, transform .18s; user-select:none; }
+  .ev-arrow:hover { background:#E8630A; transform:translateY(-50%) scale(1.08); }
+  .ev-arrow.ev-prev { left:-22px; }
+  .ev-arrow.ev-next { right:-22px; }
+
+  /* Dots */
+  .ev-dots { display:flex; justify-content:center; gap:8px; margin-top:20px; }
+  .ev-dot { width:9px; height:9px; border-radius:50%; background:#ccc; border:0;
+    cursor:pointer; padding:0; transition:background .2s, transform .2s; }
+  .ev-dot.active { background:#E8630A; transform:scale(1.3); }
+
+  @media(max-width:600px){
+    .ev-card img { height:210px; }
+    .ev-card-body { padding:18px 18px 22px; }
+    .ev-arrow { width:36px; height:36px; font-size:18px; line-height:36px; }
+    .ev-arrow.ev-prev { left:-14px; }
+    .ev-arrow.ev-next { right:-14px; }
+  }
+</style>
+
+<div class="events-section">
+  <div class="events-heading">
+    <span class="ev-kicker">Life at Our Schools</span>
+    <h2>School Events &amp; Activities</h2>
+  </div>
+
+  <div class="ev-carousel-wrap">
+    <button class="ev-arrow ev-prev" aria-label="Previous event">&#8249;</button>
+    <div class="ev-track-outer">
+      <div class="ev-track" id="evTrack">
+
+        <!-- ── CARD 1 — Independence Day ── -->
+        <div class="ev-card">
+          <img src="https://raw.githubusercontent.com/vohraadnan11/AspanV2/main/photos/474757005_122198085434178575_2214624908676069467_n.jpg"
+               alt="Independence Day celebration at Manejwala International School" loading="lazy">
+          <div class="ev-card-body">
+            <span class="ev-tag">Independence Day</span>
+            <h3>78th Independence Day Celebration</h3>
+            <p>Students and staff gathered with great pride to mark India's Independence Day. The event featured flag hoisting, patriotic performances and heartfelt speeches — nurturing a deep sense of national pride and civic responsibility in every young learner.</p>
+          </div>
+        </div>
+
+        <!-- ── CARD 2 — Drawing Competition ── -->
+        <div class="ev-card">
+          <img src="https://raw.githubusercontent.com/vohraadnan11/AspanV2/612feebab7c706a1ab624e955610cd880f102605/photos/775844725_17969077233131497_5444403876487206416_n.jpeg"
+               alt="Drawing competition at Manejwala International School" loading="lazy">
+          <div class="ev-card-body">
+            <span class="ev-tag">Drawing Competition</span>
+            <h3>Student Art &amp; Drawing Competition</h3>
+            <p>Young artists across all classes showcased creativity and imagination in our drawing competition. The event celebrated original thinking and gave students a wonderful platform to shine beyond the academic curriculum.</p>
+          </div>
+        </div>
+
+        <!-- ══ ADD MORE CARDS HERE ══
+        <div class="ev-card">
+          <img src="YOUR_IMAGE_URL" alt="Event description" loading="lazy">
+          <div class="ev-card-body">
+            <span class="ev-tag">Event Tag</span>
+            <h3>Event Title</h3>
+            <p>Event description goes here.</p>
+          </div>
+        </div>
+        -->
+
+      </div><!-- end ev-track -->
+    </div><!-- end ev-track-outer -->
+    <button class="ev-arrow ev-next" aria-label="Next event">&#8250;</button>
+
+    <div class="ev-dots" id="evDots"></div>
+  </div><!-- end ev-carousel-wrap -->
+</div>
+
+<script>
+(function(){
+  const track  = document.getElementById('evTrack');
+  const dotsWrap = document.getElementById('evDots');
+  const cards  = track.querySelectorAll('.ev-card');
+  let current  = 0;
+  let timer;
+
+  /* Build dots */
+  cards.forEach((_,i) => {
+    const d = document.createElement('button');
+    d.className = 'ev-dot' + (i===0?' active':'');
+    d.setAttribute('aria-label','Show event '+(i+1));
+    d.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(d);
+  });
+
+  function goTo(n){
+    current = (n + cards.length) % cards.length;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    dotsWrap.querySelectorAll('.ev-dot').forEach((d,i) =>
+      d.classList.toggle('active', i === current));
+  }
+
+  function next(){ goTo(current + 1); }
+  function prev(){ goTo(current - 1); }
+
+  document.querySelector('.ev-prev').addEventListener('click', () => { prev(); resetTimer(); });
+  document.querySelector('.ev-next').addEventListener('click', () => { next(); resetTimer(); });
+
+  function resetTimer(){
+    clearInterval(timer);
+    timer = setInterval(next, 5000);
+  }
+  resetTimer();
+
+  /* Touch swipe support */
+  let startX = 0;
+  track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, {passive:true});
+  track.addEventListener('touchend',   e => {
+    const diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) { diff > 0 ? next() : prev(); resetTimer(); }
+  });
+})();
+</script>
+</section>
+<!-- ═══════════════════════════════════════════
+     END SCHOOL EVENTS SECTION
+     ═══════════════════════════════════════════ -->
     <section class="contact-section" id="contact">
       <div class="contact-grid">
         <div class="address-card">
