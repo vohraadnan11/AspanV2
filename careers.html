@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers | Aspan Education Foundation</title>
+  <meta name="description" content="Join the team at Manejwala International School or Oxbridge Kindergarten. View current job openings at Aspan Education Foundation, Anand, Gujarat.">
+  <meta name="theme-color" content="#0B3D4A">
+  <style>
+    /* ── Design tokens (matches index.html) ── */
+    :root {
+      --teal:    #0B3D4A;
+      --orange:  #E8701A;
+      --sky:     #4DB8D4;
+      --gold:    #F5A623;
+      --cream:   #FAF8F1;
+      --charcoal:#1F2937;
+      --white:   #fff;
+      --muted:   #66747b;
+      --line:    rgba(11,61,74,.14);
+    }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      animation: pageFade .4s ease both;
+    }
+    @keyframes pageFade { from{opacity:0} to{opacity:1} }
+    a { color:inherit; text-decoration:none; }
+
+    /* ── Topbar ── */
+    .topbar {
+      background:var(--teal); color:white; display:flex; justify-content:space-between;
+      align-items:center; padding:7px max(5vw,22px); font-size:12.5px; gap:16px; flex-wrap:wrap;
+    }
+    .top-details { display:flex; gap:22px; flex-wrap:wrap; }
+    .top-details a { color:#d7e8eb; }
+    .socials { display:flex; gap:14px; align-items:center; }
+    .socials a { opacity:.85; transition:opacity .18s; }
+    .socials a:hover { opacity:1; }
+
+    /* ── Brandbar ── */
+    .brandbar {
+      background:var(--white); border-bottom:3px solid var(--orange);
+      display:flex; align-items:center; gap:16px;
+      padding:14px max(5vw,22px); position:sticky; top:0; z-index:50;
+      box-shadow:0 2px 12px rgba(11,61,74,.08);
+    }
+    .brandmark {
+      width:60px; height:60px; border-radius:50%; object-fit:cover;
+      border:2px solid var(--orange); flex-shrink:0;
+    }
+    .brand-name { font:800 20px/1.1 Georgia,serif; color:var(--teal); letter-spacing:.3px; }
+    .brand-tag  { font-size:11px; color:var(--muted); letter-spacing:2px; margin-top:3px; text-transform:uppercase; }
+
+    /* ── Navbar ── */
+    .navbar {
+      background:var(--orange); display:flex; align-items:center;
+      justify-content:flex-end; gap:4px; padding:0 max(4vw,18px);
+    }
+    .nav-link {
+      color:white; font-size:13px; font-weight:700; letter-spacing:.3px;
+      padding:14px 16px; border:0; background:none; cursor:pointer;
+      position:relative; white-space:nowrap; transition:color .18s;
+    }
+    .nav-link::after {
+      content:""; position:absolute; left:16px; right:16px; bottom:10px;
+      height:2px; background:white; opacity:0; transform:scaleX(0);
+      transition:opacity .18s, transform .18s;
+    }
+    .nav-link:hover::after { opacity:.7; transform:scaleX(1); }
+    .nav-link.active { background:rgba(255,255,255,.15); }
+
+    /* ── Hero banner ── */
+    .careers-hero {
+      background: linear-gradient(135deg, var(--teal) 0%, #1a5a6e 60%, #0d4a3a 100%);
+      color:white; text-align:center; padding:64px max(5vw,24px) 56px;
+      position:relative; overflow:hidden;
+    }
+    .careers-hero::before {
+      content:""; position:absolute; inset:0;
+      background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .careers-hero .kicker {
+      display:inline-block; background:var(--orange); color:white;
+      font:700 11px/1 Inter,sans-serif; letter-spacing:1.5px; text-transform:uppercase;
+      padding:5px 14px; border-radius:20px; margin-bottom:18px;
+    }
+    .careers-hero h1 {
+      font:700 clamp(28px,5vw,46px)/1.1 Georgia,serif;
+      margin-bottom:16px; position:relative;
+    }
+    .careers-hero h1 em { color:var(--gold); font-style:normal; }
+    .careers-hero p {
+      font-size:clamp(14px,2vw,17px); color:#c8e4e9; max-width:580px;
+      margin:0 auto; line-height:1.7; position:relative;
+    }
+
+    /* ── Filter bar ── */
+    .filter-bar {
+      background:var(--white); border-bottom:1px solid var(--line);
+      padding:16px max(5vw,24px); display:flex; gap:12px; flex-wrap:wrap; align-items:center;
+    }
+    .filter-bar label { font-size:13px; font-weight:700; color:var(--teal); }
+    .filter-select {
+      border:1.5px solid var(--line); border-radius:8px; padding:8px 14px;
+      font-size:13px; color:var(--charcoal); background:var(--cream);
+      cursor:pointer; outline:none; transition:border-color .18s;
+    }
+    .filter-select:focus { border-color:var(--orange); }
+    .job-count {
+      margin-left:auto; font-size:13px; color:var(--muted); font-weight:600;
+    }
+
+    /* ── Jobs grid ── */
+    .jobs-wrap { max-width:1100px; margin:0 auto; padding:40px max(5vw,24px) 60px; }
+
+    /* Loading / empty states */
+    .state-box {
+      text-align:center; padding:60px 24px; color:var(--muted);
+    }
+    .state-box svg { margin-bottom:16px; opacity:.35; }
+    .state-box p { font-size:15px; line-height:1.7; }
+    .state-box strong { color:var(--teal); }
+
+    .jobs-grid {
+      display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr));
+      gap:22px;
+    }
+
+    /* ── Job card ── */
+    .job-card {
+      background:var(--white); border-radius:14px; border:1.5px solid var(--line);
+      box-shadow:0 4px 18px rgba(11,61,74,.07); overflow:hidden;
+      cursor:pointer; transition:transform .2s, box-shadow .2s, border-color .2s;
+      display:flex; flex-direction:column;
+    }
+    .job-card:hover {
+      transform:translateY(-4px); box-shadow:0 12px 32px rgba(11,61,74,.14);
+      border-color:var(--orange);
+    }
+    .job-card-top { padding:22px 22px 14px; flex:1; }
+    .job-school-badge {
+      display:inline-flex; align-items:center; gap:5px;
+      background:var(--cream); border:1px solid var(--line);
+      border-radius:20px; padding:3px 10px 3px 7px;
+      font-size:11px; font-weight:700; color:var(--teal);
+      letter-spacing:.3px; text-transform:uppercase; margin-bottom:12px;
+    }
+    .job-school-badge svg { flex-shrink:0; }
+    .job-card h3 {
+      font:700 17px/1.25 Georgia,serif; color:var(--teal);
+      margin-bottom:8px;
+    }
+    .job-card .job-dept {
+      font-size:12.5px; color:var(--muted); margin-bottom:10px; font-weight:600;
+    }
+    .job-card .job-desc {
+      font-size:13.5px; color:#5d686d; line-height:1.7;
+      display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical;
+      overflow:hidden;
+    }
+    .job-card-footer {
+      padding:12px 22px 16px; border-top:1px solid var(--line);
+      display:flex; justify-content:space-between; align-items:center;
+      background:var(--cream); gap:10px; flex-wrap:wrap;
+    }
+    .job-salary {
+      font:700 14px/1 Inter,sans-serif; color:var(--orange);
+    }
+    .job-type-pill {
+      font:700 11px/1 Inter,sans-serif; letter-spacing:.8px; text-transform:uppercase;
+      padding:4px 10px; border-radius:20px; border:1.5px solid var(--teal);
+      color:var(--teal);
+    }
+    .job-card-cta {
+      width:100%; padding:11px; background:var(--teal); color:white;
+      font:700 13px/1 Inter,sans-serif; letter-spacing:.5px; text-align:center;
+      border:0; cursor:pointer; transition:background .18s;
+    }
+    .job-card-cta:hover { background:var(--orange); }
+
+    /* ── Modal overlay ── */
+    .modal-overlay {
+      position:fixed; inset:0; background:rgba(11,61,74,.55);
+      backdrop-filter:blur(4px); z-index:200;
+      display:flex; align-items:center; justify-content:center;
+      padding:20px; opacity:0; visibility:hidden;
+      transition:opacity .25s, visibility .25s;
+    }
+    .modal-overlay.open { opacity:1; visibility:visible; }
+    .modal {
+      background:var(--white); border-radius:18px; max-width:680px; width:100%;
+      max-height:90vh; overflow-y:auto; box-shadow:0 24px 64px rgba(0,0,0,.22);
+      transform:translateY(24px) scale(.97);
+      transition:transform .28s cubic-bezier(.34,1.56,.64,1);
+      position:relative;
+    }
+    .modal-overlay.open .modal { transform:translateY(0) scale(1); }
+    .modal-header {
+      background:linear-gradient(135deg,var(--teal),#1a5a6e);
+      color:white; padding:28px 28px 24px; border-radius:18px 18px 0 0;
+      position:relative;
+    }
+    .modal-close {
+      position:absolute; top:16px; right:16px; background:rgba(255,255,255,.18);
+      border:0; color:white; width:34px; height:34px; border-radius:50%;
+      font-size:20px; line-height:34px; text-align:center; cursor:pointer;
+      transition:background .18s;
+    }
+    .modal-close:hover { background:rgba(255,255,255,.32); }
+    .modal-school-badge {
+      display:inline-flex; align-items:center; gap:5px;
+      background:rgba(255,255,255,.18); border-radius:20px;
+      padding:3px 10px 3px 7px; font-size:11px; font-weight:700;
+      letter-spacing:.3px; text-transform:uppercase; margin-bottom:12px;
+    }
+    .modal-header h2 { font:700 22px/1.2 Georgia,serif; margin-bottom:6px; }
+    .modal-header .modal-dept { font-size:13px; color:#c8e4e9; }
+    .modal-meta {
+      display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;
+    }
+    .modal-meta span {
+      background:rgba(255,255,255,.14); border-radius:20px;
+      padding:4px 12px; font-size:12px; font-weight:700;
+    }
+    .modal-body { padding:28px; }
+    .modal-section { margin-bottom:24px; }
+    .modal-section h4 {
+      font:700 13px/1 Inter,sans-serif; color:var(--orange);
+      letter-spacing:1.2px; text-transform:uppercase; margin-bottom:10px;
+    }
+    .modal-section p { font-size:14.5px; color:#4a5660; line-height:1.8; }
+    .modal-section ul {
+      list-style:none; padding:0;
+    }
+    .modal-section ul li {
+      font-size:14px; color:#4a5660; line-height:1.75; padding:4px 0 4px 20px;
+      position:relative;
+    }
+    .modal-section ul li::before {
+      content:""; position:absolute; left:0; top:12px;
+      width:7px; height:7px; border-radius:50%; background:var(--orange);
+    }
+    .modal-salary-box {
+      background:linear-gradient(135deg,#fff8f0,#fff3e6);
+      border:1.5px solid var(--orange); border-radius:12px;
+      padding:16px 20px; margin-bottom:24px;
+      display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+    }
+    .modal-salary-box .sal-label { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.8px; }
+    .modal-salary-box .sal-value { font:700 20px/1 Georgia,serif; color:var(--orange); }
+    .modal-apply-btn {
+      display:block; width:100%; padding:15px; background:var(--orange);
+      color:white; font:700 15px/1 Inter,sans-serif; letter-spacing:.5px;
+      text-align:center; border:0; border-radius:10px; cursor:pointer;
+      transition:background .18s, transform .15s;
+      text-decoration:none;
+    }
+    .modal-apply-btn:hover { background:#c85c10; transform:translateY(-1px); }
+
+    /* ── Footer ── */
+    footer {
+      background:var(--teal); color:white;
+      padding:24px 5vw; text-align:center; margin-top:0;
+    }
+    footer p { margin:0; font-size:13px; color:#d7e8eb; }
+    footer strong { color:var(--gold); }
+
+    /* ── Responsive ── */
+    @media(max-width:760px){
+      .topbar { display:none; }
+      .brandbar { padding:11px 16px; }
+      .brandmark { width:48px; height:48px; }
+      .brand-name { font-size:16px; }
+      .navbar { justify-content:space-around; padding:0 4px; }
+      .nav-link { font-size:11px; padding:12px 7px; }
+      .careers-hero { padding:44px 20px 38px; }
+      .filter-bar { padding:12px 16px; }
+      .jobs-wrap { padding:24px 16px 48px; }
+      .modal { border-radius:14px; max-height:95vh; }
+      .modal-header { padding:22px 20px 18px; border-radius:14px 14px 0 0; }
+      .modal-body { padding:20px; }
+    }
+    @media(prefers-reduced-motion:reduce){
+      *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Topbar ── -->
+  <div class="topbar">
+    <div class="top-details">
+      <span style="display:flex;align-items:center;gap:5px;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--gold)"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        <a href="tel:+917622072747">+91 76220 72747</a>
+      </span>
+      <span style="display:flex;align-items:center;gap:5px;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--gold)"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        <a href="mailto:aspaneducationfoundation@gmail.com">aspaneducationfoundation@gmail.com</a>
+      </span>
+    </div>
+    <div class="socials">
+      <a href="https://youtube.com/@aspan343" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--gold)"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/aspan_21/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/p/Aef-Anand-61555357257314/" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--gold)"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073c0 6.019 4.388 11.006 10.125 11.854v-8.385H7.078v-3.469h3.047V9.428c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.49 0-1.956.931-1.956 1.887v2.249h3.328l-.532 3.469h-2.796v8.385C19.612 23.079 24 18.092 24 12.073z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="brandbar">
+      <img class="brandmark"
+        src="https://raw.githubusercontent.com/vohraadnan11/AspanV2/f12820405b74c0b92d29e8e408ae294b82f1a16e/photos/WhatsApp%20Image%202026-12-06%20at%206.40.46%20PM.jpeg"
+        alt="Aspan Education Foundation logo">
+      <div>
+        <div class="brand-name">ASPAN EDUCATION FOUNDATION</div>
+        <div class="brand-tag">Nurture · Inspire · Excel</div>
+      </div>
+    </div>
+    <nav class="navbar" aria-label="Site navigation">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="index.html#who">About Us</a>
+      <a class="nav-link" href="index.html#custom">Our Schools</a>
+      <a class="nav-link active" href="careers.html">Jobs/Careers</a>
+      <a class="nav-link" href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ── Hero ── -->
+  <section class="careers-hero">
+    <span class="kicker">We're Hiring</span>
+    <h1>Build a Career That <em>Matters</em></h1>
+    <p>Join the passionate team at Manejwala International School and Oxbridge Kindergarten — shaping young minds, inspiring futures and making a difference every single day.</p>
+  </section>
+
+  <!-- ── Filter bar ── -->
+  <div class="filter-bar">
+    <label for="filterSchool">Filter by School:</label>
+    <select class="filter-select" id="filterSchool">
+      <option value="all">All Schools</option>
+      <option value="Manejwala International School">Manejwala International School</option>
+      <option value="Oxbridge Kindergarten">Oxbridge Kindergarten</option>
+    </select>
+    <label for="filterType">Type:</label>
+    <select class="filter-select" id="filterType">
+      <option value="all">All Types</option>
+      <option value="Full-Time">Full-Time</option>
+      <option value="Part-Time">Part-Time</option>
+      <option value="Contract">Contract</option>
+    </select>
+    <span class="job-count" id="jobCount"></span>
+  </div>
+
+  <!-- ── Jobs grid ── -->
+  <div class="jobs-wrap">
+    <div id="stateBox" class="state-box">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="var(--teal)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      <p>Loading open positions…</p>
+    </div>
+    <div class="jobs-grid" id="jobsGrid" style="display:none;"></div>
+  </div>
+
+  <!-- ── Detail modal ── -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+        <div class="modal-school-badge" id="modalSchoolBadge"></div>
+        <h2 id="modalTitle"></h2>
+        <div class="modal-dept" id="modalDept"></div>
+        <div class="modal-meta" id="modalMeta"></div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-salary-box">
+          <div>
+            <div class="sal-label">Salary Range</div>
+            <div class="sal-value" id="modalSalary"></div>
+          </div>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="var(--orange)" opacity=".4"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+        </div>
+        <div class="modal-section">
+          <h4>About the Role</h4>
+          <p id="modalDesc"></p>
+        </div>
+        <div class="modal-section" id="modalReqSection">
+          <h4>Requirements</h4>
+          <ul id="modalReqs"></ul>
+        </div>
+        <div class="modal-section" id="modalRespSection">
+          <h4>Responsibilities</h4>
+          <ul id="modalResps"></ul>
+        </div>
+        <a class="modal-apply-btn" id="modalApplyBtn" href="#" target="_blank" rel="noopener">
+          Apply for This Position →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <p>© <span id="year"></span> <strong>Aspan Education Foundation</strong> · Manejwala International School & Oxbridge Kindergarten · Anand, Gujarat 388001</p>
+  </footer>
+
+  <script>
+  // ══════════════════════════════════════════════════════════════════
+  //  ★  GOOGLE SHEET CONFIG — paste your Apps Script web app URL ★
+  //
+  //  Steps:
+  //  1. Create a Google Sheet with these columns (Row 1 = headers):
+  //     A: active  B: school  C: title  D: department  E: type
+  //     F: salary  G: description  H: requirements  I: responsibilities
+  //     J: applyLink
+  //
+  //  2. Extensions → Apps Script → paste the doGet() code below →
+  //     Deploy as Web App (Anyone can access) → copy the URL
+  //
+  //  3. Replace the SHEET_URL value below with your deployed URL
+  //
+  //  Apps Script code to paste:
+  //  ─────────────────────────────────────────────────────────────
+  //  function doGet() {
+  //    const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  //    const rows  = sheet.getDataRange().getValues();
+  //    const keys  = rows[0];
+  //    const data  = rows.slice(1)
+  //      .filter(r => String(r[0]).toUpperCase() === 'YES')
+  //      .map(r => Object.fromEntries(keys.map((k,i) => [k, r[i]])));
+  //    return ContentService
+  //      .createTextOutput(JSON.stringify(data))
+  //      .setMimeType(ContentService.MimeType.JSON);
+  //  }
+  //  ─────────────────────────────────────────────────────────────
+  // ══════════════════════════════════════════════════════════════════
+  const SHEET_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+  // ── School badge SVG (reused in cards + modal) ──
+  const SCHOOL_SVG = `<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l4 2.18V17h2v-4.82l1 .55V17c0 1.1 1.79 3 4 3s4-1.9 4-3v-4.27l3 1.64v-1.1L12 3z"/></svg>`;
+
+  let allJobs = [];
+
+  // ── Fetch jobs ──
+  async function loadJobs() {
+    const grid     = document.getElementById('jobsGrid');
+    const stateBox = document.getElementById('stateBox');
+
+    if (SHEET_URL === "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE") {
+      stateBox.innerHTML = `
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="var(--orange)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        <p><strong>Sheet not connected yet.</strong><br>
+        Paste your Google Apps Script URL into the <code>SHEET_URL</code> variable at the top of the &lt;script&gt; block in this file.</p>`;
+      return;
+    }
+
+    try {
+      stateBox.innerHTML = `<svg width="40" height="40" viewBox="0 0 24 24" fill="var(--teal)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><p>Loading open positions…</p>`;
+
+      const res  = await fetch(SHEET_URL);
+      const data = await res.json();
+      allJobs = Array.isArray(data) ? data : [];
+      renderJobs(allJobs);
+    } catch (e) {
+      stateBox.innerHTML = `
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="var(--orange)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        <p><strong>Could not load positions.</strong><br>Check that your Apps Script URL is correct and deployed as a public Web App.</p>`;
+    }
+  }
+
+  // ── Render cards ──
+  function renderJobs(jobs) {
+    const grid     = document.getElementById('jobsGrid');
+    const stateBox = document.getElementById('stateBox');
+    const countEl  = document.getElementById('jobCount');
+
+    if (!jobs.length) {
+      grid.style.display = 'none';
+      stateBox.style.display = 'block';
+      stateBox.innerHTML = `
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="var(--teal)"><path d="M20 6h-2.18c.07-.23.18-.45.18-.7C18 3.47 16.53 2 14.7 2c-1.03 0-1.95.5-2.5 1.26L12 4l-.2-.75C11.26 2.5 10.34 2 9.3 2 7.47 2 6 3.47 6 5.3c0 .25.11.47.18.7H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/></svg>
+        <p>No open positions right now.<br>Check back soon — we post new roles regularly.</p>`;
+      countEl.textContent = '0 positions';
+      return;
+    }
+
+    stateBox.style.display = 'none';
+    grid.style.display = 'grid';
+    countEl.textContent = `${jobs.length} open position${jobs.length !== 1 ? 's' : ''}`;
+
+    grid.innerHTML = jobs.map((job, i) => `
+      <div class="job-card" data-index="${i}" tabindex="0" role="button" aria-label="View details for ${job.title}">
+        <div class="job-card-top">
+          <div class="job-school-badge">${SCHOOL_SVG} ${job.school || 'Aspan Education Foundation'}</div>
+          <h3>${job.title || 'Position'}</h3>
+          <div class="job-dept">${job.department || ''}</div>
+          <div class="job-desc">${job.description || ''}</div>
+        </div>
+        <div class="job-card-footer">
+          <span class="job-salary">${job.salary || 'Salary not specified'}</span>
+          <span class="job-type-pill">${job.type || 'Full-Time'}</span>
+        </div>
+        <button class="job-card-cta">View Full Details →</button>
+      </div>
+    `).join('');
+
+    // Attach click + keyboard listeners
+    grid.querySelectorAll('.job-card').forEach(card => {
+      const open = () => openModal(allJobs[+card.dataset.index]);
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') open(); });
+    });
+  }
+
+  // ── Filters ──
+  function applyFilters() {
+    const school = document.getElementById('filterSchool').value;
+    const type   = document.getElementById('filterType').value;
+    const filtered = allJobs.filter(j =>
+      (school === 'all' || j.school === school) &&
+      (type   === 'all' || j.type   === type)
+    );
+    renderJobs(filtered);
+  }
+  document.getElementById('filterSchool').addEventListener('change', applyFilters);
+  document.getElementById('filterType').addEventListener('change', applyFilters);
+
+  // ── Modal ──
+  function openModal(job) {
+    document.getElementById('modalSchoolBadge').innerHTML = SCHOOL_SVG + ' ' + (job.school || 'Aspan Education Foundation');
+    document.getElementById('modalTitle').textContent  = job.title || '';
+    document.getElementById('modalDept').textContent   = job.department || '';
+    document.getElementById('modalSalary').textContent = job.salary || 'To be discussed';
+    document.getElementById('modalDesc').textContent   = job.description || '';
+
+    // Meta pills
+    const meta = document.getElementById('modalMeta');
+    meta.innerHTML = [
+      job.type     ? `<span>⏱ ${job.type}</span>` : '',
+      job.school   ? `<span>🏫 ${job.school}</span>` : '',
+    ].join('');
+
+    // Requirements list
+    const reqs = (job.requirements || '').split('\n').map(s => s.trim()).filter(Boolean);
+    const reqSection = document.getElementById('modalReqSection');
+    if (reqs.length) {
+      reqSection.style.display = 'block';
+      document.getElementById('modalReqs').innerHTML = reqs.map(r => `<li>${r}</li>`).join('');
+    } else { reqSection.style.display = 'none'; }
+
+    // Responsibilities list
+    const resps = (job.responsibilities || '').split('\n').map(s => s.trim()).filter(Boolean);
+    const respSection = document.getElementById('modalRespSection');
+    if (resps.length) {
+      respSection.style.display = 'block';
+      document.getElementById('modalResps').innerHTML = resps.map(r => `<li>${r}</li>`).join('');
+    } else { respSection.style.display = 'none'; }
+
+    // Apply button
+    const applyBtn = document.getElementById('modalApplyBtn');
+    applyBtn.href = job.applyLink || '#';
+    applyBtn.textContent = job.applyLink ? 'Apply for This Position →' : 'Application link coming soon';
+
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalOverlay').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeModal();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // ── Init ──
+  document.getElementById('year').textContent = new Date().getFullYear();
+  loadJobs();
+  </script>
+</body>
+</html>
