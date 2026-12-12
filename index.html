@@ -464,49 +464,80 @@
   .team-heading h2 { color:#0B3D4A; font:700 clamp(24px,3vw,34px)/1.1 Georgia,serif; margin:0; }
   .team-heading p { color:#66747b; font-size:14px; max-width:520px; margin:12px auto 0; line-height:1.7; }
 
-  .team-card { text-align:center; flex-shrink:0; }
-  .team-photo {
-    width:150px; height:150px; border-radius:50%; object-fit:cover;
-    object-position:center 25%;
-    border:4px solid #FAF8F1; outline:3px solid #E8701A;
-    margin:0 auto 16px; display:block; box-shadow:0 8px 24px rgba(11,61,74,.14);
-    transition:transform .2s, outline-color .2s;
+  .team-card {
+    text-align:center;
+    flex:0 0 auto;
+    width:180px;
+    box-sizing:border-box;
   }
-  .team-card:hover .team-photo { transform:translateY(-4px); outline-color:#0B3D4A; }
+  .team-photo-box {
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    margin:0 auto 16px;
+    overflow:hidden;
+    border:4px solid #FAF8F1;
+    outline:3px solid #E8701A;
+    outline-offset:0;
+    box-shadow:0 8px 24px rgba(11,61,74,.14);
+    box-sizing:border-box;
+  }
+  .team-photo {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:50% 15%;
+    display:block;
+  }
   .team-name { color:#0B3D4A; font:700 16px/1.3 Georgia,serif; margin-bottom:4px; }
   .team-role {
     display:inline-block; background:#FAF8F1; border:1px solid rgba(11,61,74,.14);
     color:#0B3D4A; font:700 10.5px/1 Inter,sans-serif; letter-spacing:.8px; text-transform:uppercase;
     padding:5px 11px; border-radius:20px; margin-bottom:9px;
   }
-  .team-school { color:#66747b; font-size:12px; }
+  .team-school { color:#66747b; font-size:12px; line-height:1.5; }
 
-  /* ── Desktop: single centered row ── */
-  #teamRowDesktop.team-row {
-    display:flex !important; flex-wrap:wrap !important; justify-content:center !important;
-    align-items:flex-start !important;
-    gap:36px 30px; max-width:1100px; margin:0 auto;
+  /* ── Desktop: single centered static row (no animation, no scrolling) ── */
+  .team-row-desktop {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:flex-start;
+    gap:36px 30px;
+    max-width:1100px;
+    margin:0 auto;
   }
-  #teamRowDesktop.team-row .team-card { width:auto; }
 
-  /* ── Mobile: auto-sliding infinite marquee carousel ── */
-  .team-carousel-wrap { display:none !important; position:relative; overflow:hidden; }
-  .team-carousel-wrap::before, .team-carousel-wrap::after {
-    content:""; position:absolute; top:0; bottom:0; width:36px; z-index:2; pointer-events:none;
+  /* ── Mobile: auto-sliding strip ── */
+  .team-carousel-wrap {
+    display:none;
+    position:relative;
+    overflow:hidden;
+    width:100%;
   }
-  .team-carousel-wrap::before { left:0; background:linear-gradient(90deg,#fff,transparent); }
-  .team-carousel-wrap::after  { right:0; background:linear-gradient(270deg,#fff,transparent); }
-  .team-track-outer { overflow:hidden; }
+  .team-carousel-wrap::before,
+  .team-carousel-wrap::after {
+    content:"";
+    position:absolute;
+    top:0; bottom:0;
+    width:30px;
+    z-index:2;
+    pointer-events:none;
+  }
+  .team-carousel-wrap::before { left:0;  background:linear-gradient(90deg,#fff,rgba(255,255,255,0)); }
+  .team-carousel-wrap::after  { right:0; background:linear-gradient(270deg,#fff,rgba(255,255,255,0)); }
+
   .team-track {
-    display:flex !important; gap:16px;
-    will-change:transform;
+    display:flex;
+    gap:16px;
+    width:max-content;
   }
 
-  @media(max-width:700px){
-    #teamRowDesktop.team-row { display:none !important; }
-    .team-carousel-wrap { display:block !important; }
-    .team-photo { width:130px; height:130px; }
-    .team-card { width:180px; }
+  @media (max-width:700px){
+    .team-row-desktop { display:none; }
+    .team-carousel-wrap { display:block; }
+    .team-card { width:150px; }
+    .team-photo-box { width:120px; height:120px; }
   }
 </style>
 
@@ -517,126 +548,135 @@
     <p>Meet the dedicated leaders guiding Manejwala International School and Oxbridge Kindergarten toward academic excellence and strong values.</p>
   </div>
 
-  <!-- Desktop grid: all 4 in one flex row -->
-  <div class="team-row" id="teamRowDesktop">
+  <!-- ══ EDIT TEAM MEMBERS HERE — appears in TEAM_MEMBERS_HTML, injected into both layouts by JS below ══ -->
+  <template id="teamMemberTemplate">
     <div class="team-card">
-      <img class="team-photo" src="https://raw.githubusercontent.com/vohraadnan11/AspanV2/30807dbd64fa8bb52c45bba3dd87fa0e969146fe/photos/475029208_122198088614178575_2217316622334693104_n.jpg" alt="Mr. Rafiq Shaikh — Founder & Director">
-      <div class="team-name">Mr. Rafiq Shaikh</div>
-      <div class="team-role">Founder &amp; Director</div>
-      <div class="team-school">Aspan Education Foundation</div>
-    </div>
-    <div class="team-card">
-      <img class="team-photo" src="https://raw.githubusercontent.com/vohraadnan11/AspanV2/5d26967c988755f5423a94e7ba68b3ce1a3c496f/photos/images.jpeg" alt="Dr. Alif Mohamad Manejwala — Co-Founder & Director">
-      <div class="team-name">Dr. Alif Mohamad Manejwala</div>
-      <div class="team-role">Co-Founder &amp; Director</div>
-      <div class="team-school">Aspan Education Foundation</div>
-    </div>
-    <div class="team-card">
-      <img class="team-photo" src="https://raw.githubusercontent.com/vohraadnan11/AspanV2/main/photos/474758368_122197389254178575_5795251038510125560_n.jpg" alt="Mr. Rajjak S Mansuri — Co-Founder & Director">
-      <div class="team-name">Mr. Rajjak S Mansuri</div>
-      <div class="team-role">Co-Founder &amp; Director</div>
-      <div class="team-school">Aspan Education Foundation</div>
-    </div>
-    <div class="team-card">
-      <img class="team-photo" src="PASTE_ALTAF_KHAN_PATHAN_IMAGE_URL_HERE" alt="Mr. Altaf Khan Pathan — Principal, Manejwala International School">
-      <div class="team-name">Mr. Altaf Khan Pathan</div>
-      <div class="team-role">Principal</div>
-      <div class="team-school">Manejwala International School<br>B.Sc, M.Sc, B.Ed, M.Ed</div>
-    </div>
-  </div>
-
-  <!-- Mobile carousel: auto-sliding, cards duplicated once for a seamless loop -->
-  <div class="team-carousel-wrap">
-    <div class="team-track-outer">
-      <div class="team-track" id="teamTrack">
-        <!-- ── Set 1 ── -->
-        <div class="team-card">
-          <img class="team-photo" src="https://raw.githubusercontent.com/vohraadnan11/AspanV2/30807dbd64fa8bb52c45bba3dd87fa0e969146fe/photos/475029208_122198088614178575_2217316622334693104_n.jpg" alt="Mr. Rafiq Shaikh — Founder & Director">
-          <div class="team-name">Mr. Rafiq Shaikh</div>
-          <div class="team-role">Founder &amp; Director</div>
-          <div class="team-school">Aspan Education Foundation</div>
-        </div>
-        <div class="team-card">
-          <img class="team-photo" src="https://raw.githubusercontent.com/vohraadnan11/AspanV2/5d26967c988755f5423a94e7ba68b3ce1a3c496f/photos/images.jpeg" alt="Dr. Alif Mohamad Manejwala — Co-Founder & Director">
-          <div class="team-name">Dr. Alif Mohamad Manejwala</div>
-          <div class="team-role">Co-Founder &amp; Director</div>
-          <div class="team-school">Aspan Education Foundation</div>
-        </div>
-        <div class="team-card">
-          <img class="team-photo" src="https://raw.githubusercontent.com/vohraadnan11/AspanV2/main/photos/474758368_122197389254178575_5795251038510125560_n.jpg" alt="Mr. Rajjak S Mansuri — Co-Founder & Director">
-          <div class="team-name">Mr. Rajjak S Mansuri</div>
-          <div class="team-role">Co-Founder &amp; Director</div>
-          <div class="team-school">Aspan Education Foundation</div>
-        </div>
-        <div class="team-card">
-          <img class="team-photo" src="PASTE_ALTAF_KHAN_PATHAN_IMAGE_URL_HERE" alt="Mr. Altaf Khan Pathan — Principal, Manejwala International School">
-          <div class="team-name">Mr. Altaf Khan Pathan</div>
-          <div class="team-role">Principal</div>
-          <div class="team-school">Manejwala International School<br>B.Sc, M.Sc, B.Ed, M.Ed</div>
-        </div>
-        <!-- ── Set 2 (exact duplicate — makes the loop seamless) ── -->
-        <div class="team-card" aria-hidden="true">
-          <img class="team-photo" src="https://raw.githubusercontent.com/vohraadnan11/AspanV2/30807dbd64fa8bb52c45bba3dd87fa0e969146fe/photos/475029208_122198088614178575_2217316622334693104_n.jpg" alt="">
-          <div class="team-name">Mr. Rafiq Shaikh</div>
-          <div class="team-role">Founder &amp; Director</div>
-          <div class="team-school">Aspan Education Foundation</div>
-        </div>
-        <div class="team-card" aria-hidden="true">
-          <img class="team-photo" src="https://raw.githubusercontent.com/vohraadnan11/AspanV2/5d26967c988755f5423a94e7ba68b3ce1a3c496f/photos/images.jpeg" alt="">
-          <div class="team-name">Dr. Alif Mohamad Manejwala</div>
-          <div class="team-role">Co-Founder &amp; Director</div>
-          <div class="team-school">Aspan Education Foundation</div>
-        </div>
-        <div class="team-card" aria-hidden="true">
-          <img class="team-photo" src="https://raw.githubusercontent.com/vohraadnan11/AspanV2/main/photos/474758368_122197389254178575_5795251038510125560_n.jpg" alt="">
-          <div class="team-name">Mr. Rajjak S Mansuri</div>
-          <div class="team-role">Co-Founder &amp; Director</div>
-          <div class="team-school">Aspan Education Foundation</div>
-        </div>
-        <div class="team-card" aria-hidden="true">
-          <img class="team-photo" src="PASTE_ALTAF_KHAN_PATHAN_IMAGE_URL_HERE" alt="">
-          <div class="team-name">Mr. Altaf Khan Pathan</div>
-          <div class="team-role">Principal</div>
-          <div class="team-school">Manejwala International School<br>B.Sc, M.Sc, B.Ed, M.Ed</div>
-        </div>
+      <div class="team-photo-box">
+        <img class="team-photo" src="__IMG__" alt="__ALT__">
       </div>
+      <div class="team-name">__NAME__</div>
+      <div class="team-role">__ROLE__</div>
+      <div class="team-school">__SCHOOL__</div>
     </div>
+  </template>
+
+  <!-- Desktop: static row, built by JS from the single data list below -->
+  <div class="team-row-desktop" id="teamRowDesktop"></div>
+
+  <!-- Mobile: auto-sliding strip, built by JS from the same data list -->
+  <div class="team-carousel-wrap">
+    <div class="team-track" id="teamTrack"></div>
   </div>
 
 </div>
 
 <script>
-// Robust JS-driven infinite auto-slide (works even where CSS keyframe transforms fail)
 (function(){
-  const track = document.getElementById('teamTrack');
-  if (!track) return;
-  const wrap = track.closest('.team-carousel-wrap');
+  // ══════════════════════════════════════════════
+  // EDIT YOUR TEAM HERE — one entry per person.
+  // img: photo URL · alt: accessibility text
+  // name / role / school: shown on the card
+  // ══════════════════════════════════════════════
+  const TEAM = [
+    {
+      img: "https://raw.githubusercontent.com/vohraadnan11/AspanV2/30807dbd64fa8bb52c45bba3dd87fa0e969146fe/photos/475029208_122198088614178575_2217316622334693104_n.jpg",
+      alt: "Mr. Rafiq Shaikh — Founder & Director",
+      name: "Mr. Rafiq Shaikh",
+      role: "Founder &amp; Director",
+      school: "Aspan Education Foundation"
+    },
+    {
+      img: "https://raw.githubusercontent.com/vohraadnan11/AspanV2/5d26967c988755f5423a94e7ba68b3ce1a3c496f/photos/images.jpeg",
+      alt: "Dr. Alif Mohamad Manejwala — Co-Founder & Director",
+      name: "Dr. Alif Mohamad Manejwala",
+      role: "Co-Founder &amp; Director",
+      school: "Aspan Education Foundation"
+    },
+    {
+      img: "https://raw.githubusercontent.com/vohraadnan11/AspanV2/main/photos/474758368_122197389254178575_5795251038510125560_n.jpg",
+      alt: "Mr. Rajjak S Mansuri — Co-Founder & Director",
+      name: "Mr. Rajjak S Mansuri",
+      role: "Co-Founder &amp; Director",
+      school: "Aspan Education Foundation"
+    },
+    {
+      img: "PASTE_ALTAF_KHAN_PATHAN_IMAGE_URL_HERE",
+      alt: "Mr. Altaf Khan Pathan — Principal, Manejwala International School",
+      name: "Mr. Altaf Khan Pathan",
+      role: "Principal",
+      school: "Manejwala International School<br>B.Sc, M.Sc, B.Ed, M.Ed"
+    }
+  ];
 
+  function buildCard(person, hidden) {
+    const card = document.createElement('div');
+    card.className = 'team-card';
+    if (hidden) card.setAttribute('aria-hidden', 'true');
+
+    const photoBox = document.createElement('div');
+    photoBox.className = 'team-photo-box';
+
+    const img = document.createElement('img');
+    img.className = 'team-photo';
+    img.src = person.img;
+    img.alt = hidden ? '' : person.alt;
+    img.loading = 'lazy';
+    photoBox.appendChild(img);
+
+    const name = document.createElement('div');
+    name.className = 'team-name';
+    name.textContent = person.name;
+
+    const role = document.createElement('div');
+    role.className = 'team-role';
+    role.innerHTML = person.role;
+
+    const school = document.createElement('div');
+    school.className = 'team-school';
+    school.innerHTML = person.school;
+
+    card.appendChild(photoBox);
+    card.appendChild(name);
+    card.appendChild(role);
+    card.appendChild(school);
+    return card;
+  }
+
+  // Build desktop row (one copy, no animation, static)
+  const desktopRow = document.getElementById('teamRowDesktop');
+  TEAM.forEach(person => desktopRow.appendChild(buildCard(person, false)));
+
+  // Build mobile track (two copies back-to-back, for a seamless loop)
+  const track = document.getElementById('teamTrack');
+  TEAM.forEach(person => track.appendChild(buildCard(person, false)));
+  TEAM.forEach(person => track.appendChild(buildCard(person, true)));
+
+  // Auto-slide the mobile track using requestAnimationFrame
+  const wrap = track.closest('.team-carousel-wrap');
   let pos = 0;
   let paused = false;
-  const SPEED = 0.35; // pixels per frame — lower = slower
+  const SPEED = 0.35; // pixels per frame — lower number = slower movement
 
-  // Half the track's scroll width is exactly where "set 2" starts (since set 1 + set 2 are identical)
-  function getLoopWidth() {
+  function loopWidth() {
     return track.scrollWidth / 2;
   }
 
   function step() {
     if (!paused) {
       pos -= SPEED;
-      const loopWidth = getLoopWidth();
-      if (loopWidth > 0 && Math.abs(pos) >= loopWidth) {
-        pos += loopWidth; // snap back seamlessly without a visible jump
+      const lw = loopWidth();
+      if (lw > 0 && Math.abs(pos) >= lw) {
+        pos += lw;
       }
-      track.style.transform = `translateX(${pos}px)`;
+      track.style.transform = 'translateX(' + pos + 'px)';
     }
     requestAnimationFrame(step);
   }
 
-  wrap.addEventListener('touchstart', () => { paused = true; }, {passive:true});
-  wrap.addEventListener('touchend',   () => { paused = false; }, {passive:true});
-  wrap.addEventListener('mouseenter', () => { paused = true; });
-  wrap.addEventListener('mouseleave', () => { paused = false; });
+  wrap.addEventListener('touchstart', function(){ paused = true; }, {passive:true});
+  wrap.addEventListener('touchend',   function(){ paused = false; }, {passive:true});
+  wrap.addEventListener('mouseenter', function(){ paused = true; });
+  wrap.addEventListener('mouseleave', function(){ paused = false; });
 
   // Respect reduced-motion preference by just not animating, but keep the carousel visible/static
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
