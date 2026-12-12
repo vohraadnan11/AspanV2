@@ -498,14 +498,8 @@
   .team-carousel-wrap::after  { right:0; background:linear-gradient(270deg,#fff,transparent); }
   .team-track-outer { overflow:hidden; }
   .team-track {
-    display:flex !important; gap:16px; width:max-content;
-    animation:teamScroll 28s linear infinite;
-  }
-  .team-carousel-wrap:active .team-track,
-  .team-track.paused { animation-play-state:paused; }
-  @keyframes teamScroll {
-    from { transform:translateX(0); }
-    to   { transform:translateX(var(--team-scroll-distance, -50%)); }
+    display:flex !important; gap:16px;
+    will-change:transform;
   }
 
   @media(max-width:700px){
@@ -513,9 +507,6 @@
     .team-carousel-wrap { display:block !important; }
     .team-photo { width:130px; height:130px; }
     .team-card { width:180px; }
-  }
-  @media(prefers-reduced-motion:reduce){
-    .team-track { animation:none; }
   }
 </style>
 
@@ -572,13 +563,13 @@
           <div class="team-school">Aspan Education Foundation</div>
         </div>
         <div class="team-card">
-          <img class="team-photo" src="https://raw.githubusercontent.com/vohraadnan11/AspanV2/main/photos/IMG-20261212-WA0016~2.jpg" alt="Mr. Rajjak S Mansuri — Co-Founder & Director">
+          <img class="team-photo" src="https://raw.githubusercontent.com/vohraadnan11/AspanV2/main/photos/474758368_122197389254178575_5795251038510125560_n.jpg" alt="Mr. Rajjak S Mansuri — Co-Founder & Director">
           <div class="team-name">Mr. Rajjak S Mansuri</div>
           <div class="team-role">Co-Founder &amp; Director</div>
           <div class="team-school">Aspan Education Foundation</div>
         </div>
         <div class="team-card">
-          <img class="team-photo" src="https://raw.githubusercontent.com/vohraadnan11/AspanV2/main/photos/IMG-20261210-WA0021.jpg" alt="Mr. Altaf Khan Pathan — Principal, Manejwala International School">
+          <img class="team-photo" src="PASTE_ALTAF_KHAN_PATHAN_IMAGE_URL_HERE" alt="Mr. Altaf Khan Pathan — Principal, Manejwala International School">
           <div class="team-name">Mr. Altaf Khan Pathan</div>
           <div class="team-role">Principal</div>
           <div class="team-school">Manejwala International School<br>B.Sc, M.Sc, B.Ed, M.Ed</div>
@@ -615,13 +606,43 @@
 </div>
 
 <script>
-// Pause the auto-slide briefly while the user is touching/dragging it
+// Robust JS-driven infinite auto-slide (works even where CSS keyframe transforms fail)
 (function(){
   const track = document.getElementById('teamTrack');
   if (!track) return;
   const wrap = track.closest('.team-carousel-wrap');
-  wrap.addEventListener('touchstart', () => track.classList.add('paused'), {passive:true});
-  wrap.addEventListener('touchend',   () => track.classList.remove('paused'), {passive:true});
+
+  let pos = 0;
+  let paused = false;
+  const SPEED = 0.35; // pixels per frame — lower = slower
+
+  // Half the track's scroll width is exactly where "set 2" starts (since set 1 + set 2 are identical)
+  function getLoopWidth() {
+    return track.scrollWidth / 2;
+  }
+
+  function step() {
+    if (!paused) {
+      pos -= SPEED;
+      const loopWidth = getLoopWidth();
+      if (loopWidth > 0 && Math.abs(pos) >= loopWidth) {
+        pos += loopWidth; // snap back seamlessly without a visible jump
+      }
+      track.style.transform = `translateX(${pos}px)`;
+    }
+    requestAnimationFrame(step);
+  }
+
+  wrap.addEventListener('touchstart', () => { paused = true; }, {passive:true});
+  wrap.addEventListener('touchend',   () => { paused = false; }, {passive:true});
+  wrap.addEventListener('mouseenter', () => { paused = true; });
+  wrap.addEventListener('mouseleave', () => { paused = false; });
+
+  // Respect reduced-motion preference by just not animating, but keep the carousel visible/static
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReduced) {
+    requestAnimationFrame(step);
+  }
 })();
 </script>
 </section>
