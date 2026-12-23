@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Aspan Educational Foundation</title>
+  <meta name="description" content="Photo gallery of Manejwala International School and Oxbridge Kindergarten — campus architecture, facilities, newspaper features and student activities.">
+  <meta name="theme-color" content="#0B3D4A">
+  <style>
+    :root {
+      --teal: #0B3D4A;
+      --orange: #E8701A;
+      --sky: #4DB8D4;
+      --gold: #F5A623;
+      --cream: #FAF8F1;
+      --charcoal: #1F2937;
+      --white: #fff;
+      --muted: #66747b;
+      --line: rgba(11,61,74,.14);
+      --shadow: 0 12px 32px rgba(11,61,74,.10);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--cream); color: var(--charcoal);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      animation: pageFade .4s ease both;
+    }
+    @keyframes pageFade { from{opacity:0} to{opacity:1} }
+    a { color: inherit; text-decoration: none; }
+    button, select { font: inherit; }
+
+    /* ── Topbar ── */
+    .topbar {
+      min-height: 34px; padding: 7px max(4vw, 18px); background: var(--teal); color: #fff;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px;
+      flex-wrap:wrap;
+    }
+    .top-details, .socials { display:flex; align-items:center; gap:18px; }
+    .top-details span { white-space: nowrap; }
+    .socials a { color: var(--gold); font-weight: 800; }
+
+    /* ── Brandbar + Nav ── */
+    .brandbar {
+      background: var(--teal); color: white; padding: 16px max(4vw, 18px);
+      display:flex; align-items:center; gap:14px;
+    }
+    .brandmark {
+      width:66px; height:66px; flex:0 0 66px; border:2px solid var(--gold); border-radius:50%;
+      display:block; object-fit:cover; background:rgba(255,255,255,.06);
+    }
+    .brand-name { font:700 clamp(18px,2.4vw,27px)/1.05 Georgia,serif; letter-spacing:.3px; }
+    .brand-tag { color:#c9eaf1; font:italic 12px Georgia,serif; margin-top:5px; }
+    .navbar {
+      background: var(--orange); display:flex; align-items:center; justify-content:flex-end;
+      flex-wrap:wrap; gap:4px; padding:0 max(4vw,18px);
+    }
+    .nav-link {
+      position:relative; color:#fff; font:700 13px/1 Inter,sans-serif; letter-spacing:.3px;
+      padding:13px 16px; display:inline-block;
+    }
+    .nav-link::after {
+      content:""; position:absolute; left:16px; right:16px; bottom:9px; height:2px;
+      background:#fff; opacity:0; transform:scaleX(0); transition:opacity .18s, transform .18s;
+    }
+    .nav-link:hover::after, .nav-link.active::after { opacity:.9; transform:scaleX(1); }
+    .nav-link:hover { color:#ffe9d4; }
+    .nav-link.active { background:rgba(0,0,0,.08); }
+
+    @media(max-width:700px){
+      .topbar { display:none; }
+      .brandmark { width:52px; height:52px; flex-basis:52px; }
+      .brand-name { font-size:18px; max-width:230px; }
+      .brand-tag { font-size:11px; }
+      .navbar { gap:0; justify-content:space-around; padding:0 6px; min-height:46px; }
+      .nav-link { font-size:11px; padding:12px 8px; letter-spacing:0; }
+    }
+
+    /* ── Hero banner ── */
+    .gal-hero {
+      background:linear-gradient(135deg,var(--teal),#124a5a);
+      color:#fff; text-align:center; padding:56px max(5vw,20px) 44px;
+    }
+    .gal-hero .kicker {
+      color:var(--gold); font:800 12px/1 Inter,sans-serif; letter-spacing:2px;
+      text-transform:uppercase; margin-bottom:10px;
+    }
+    .gal-hero h1 { font:700 clamp(26px,4vw,40px)/1.15 Georgia,serif; margin:0 0 12px; }
+    .gal-hero p { color:#c9eaf1; font-size:15px; max-width:560px; margin:0 auto; line-height:1.7; }
+
+    /* ── Filter bar ── */
+    .filter-bar {
+      display:flex; flex-wrap:wrap; justify-content:center; gap:10px;
+      padding:26px max(5vw,20px) 6px; max-width:1200px; margin:0 auto;
+    }
+    .filter-pill {
+      border:1.5px solid var(--line); background:#fff; color:var(--teal);
+      font:700 13px/1 Inter,sans-serif; padding:9px 18px; border-radius:30px;
+      cursor:pointer; transition:background .18s, color .18s, border-color .18s;
+    }
+    .filter-pill:hover { border-color:var(--orange); }
+    .filter-pill.active { background:var(--orange); color:#fff; border-color:var(--orange); }
+
+    /* ── State box (loading / empty / error) ── */
+    .state-box { text-align:center; padding:70px 20px; color:var(--muted); }
+    .state-box svg { opacity:.35; margin-bottom:14px; }
+    .state-box p { font-size:15px; line-height:1.7; max-width:420px; margin:0 auto; }
+    .state-box strong { color:var(--teal); }
+
+    /* ── Masonry-style grid ── */
+    .gallery-wrap { max-width:1200px; margin:0 auto; padding:26px max(5vw,20px) 70px; }
+    .gallery-grid {
+      columns: 4 220px; column-gap:14px;
+    }
+    .gallery-item {
+      break-inside:avoid; margin-bottom:14px; border-radius:14px; overflow:hidden;
+      position:relative; cursor:pointer; background:#eee;
+      box-shadow:0 3px 14px rgba(11,61,74,.09); transition:transform .22s, box-shadow .22s;
+    }
+    .gallery-item:hover { transform:translateY(-3px); box-shadow:0 10px 26px rgba(11,61,74,.18); }
+    .gallery-item img { width:100%; display:block; }
+    .gallery-caption {
+      position:absolute; left:0; right:0; bottom:0;
+      background:linear-gradient(0deg, rgba(11,61,74,.88), rgba(11,61,74,0));
+      color:#fff; padding:22px 12px 10px; font-size:12.5px; font-weight:600;
+      opacity:0; transition:opacity .22s;
+    }
+    .gallery-item:hover .gallery-caption { opacity:1; }
+    .gallery-tag {
+      position:absolute; top:10px; left:10px; background:var(--orange); color:#fff;
+      font:700 10px/1 Inter,sans-serif; letter-spacing:.6px; text-transform:uppercase;
+      padding:4px 9px; border-radius:20px;
+    }
+
+    @media(max-width:700px){
+      .gallery-grid { columns: 2 150px; column-gap:10px; }
+      .gallery-item { margin-bottom:10px; border-radius:10px; }
+    }
+
+    /* ── Lightbox ── */
+    .lightbox-overlay {
+      position:fixed; inset:0; background:rgba(11,61,74,.92); z-index:300;
+      display:flex; align-items:center; justify-content:center; padding:20px;
+      opacity:0; visibility:hidden; transition:opacity .25s, visibility .25s;
+    }
+    .lightbox-overlay.open { opacity:1; visibility:visible; }
+    .lightbox-img-wrap { max-width:min(900px,92vw); max-height:84vh; text-align:center; }
+    .lightbox-img-wrap img {
+      max-width:100%; max-height:76vh; border-radius:10px;
+      box-shadow:0 20px 60px rgba(0,0,0,.5);
+    }
+    .lightbox-cap { color:#fff; margin-top:14px; font-size:14px; opacity:.9; }
+    .lightbox-close, .lightbox-nav {
+      position:fixed; background:rgba(255,255,255,.12); border:0; color:#fff;
+      border-radius:50%; cursor:pointer; transition:background .18s;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .lightbox-close:hover, .lightbox-nav:hover { background:rgba(255,255,255,.26); }
+    .lightbox-close { top:20px; right:20px; width:42px; height:42px; font-size:20px; z-index:302; }
+    .lightbox-nav { top:50%; transform:translateY(-50%); width:48px; height:48px; font-size:26px; z-index:302; }
+    .lightbox-prev { left:16px; }
+    .lightbox-next { right:16px; }
+    @media(max-width:700px){
+      .lightbox-nav { width:40px; height:40px; font-size:20px; }
+      .lightbox-close { width:36px; height:36px; font-size:17px; top:14px; right:14px; }
+    }
+
+    footer { background:var(--teal); color:#fff; text-align:center; padding:22px; font-size:13px; }
+    footer strong { color:var(--gold); }
+  </style>
+</head>
+<body>
+
+  <!-- ── Topbar ── -->
+  <div class="topbar">
+    <div class="top-details">
+      <span style="display:flex;align-items:center;gap:5px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="var(--gold)" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> <a href="tel:+917621010898">+91 76210 10898</a></span>
+      <span style="display:flex;align-items:center;gap:5px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="var(--gold)" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg> <a href="mailto:aefanand@gmail.com">aefanand@gmail.com</a></span>
+    </div>
+    <div class="socials">
+      <a href="https://youtube.com/@aspan343?si=hGpvd24rFFuzaJ4w" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--gold)" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/aspan_21/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--gold)" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/p/Aef-Anand-61555357257314/" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--gold)" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073c0 6.019 4.388 11.006 10.125 11.854v-8.385H7.078v-3.469h3.047V9.428c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.49 0-1.956.931-1.956 1.887v2.249h3.328l-.532 3.469h-2.796v8.385C19.612 23.079 24 18.092 24 12.073z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="brandbar">
+      <img class="brandmark" src="https://raw.githubusercontent.com/vohraadnan11/AspanV2/f12820405b74c0b92d29e8e408ae294b82f1a16e/photos/WhatsApp%20Image%202026-12-06%20at%206.40.46%20PM.jpeg" alt="Aspan Educational Foundation logo">
+      <div>
+        <div class="brand-name">Aspan Educational Foundation</div>
+        <div class="brand-tag">Nurture · Inspire · Excel</div>
+      </div>
+    </div>
+    <nav class="navbar" aria-label="Site navigation">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="index.html#who">About Us</a>
+      <a class="nav-link" href="index.html#custom">Our Schools</a>
+      <a class="nav-link active" href="gallery.html">Gallery</a>
+      <a class="nav-link" href="careers.html">Jobs/Careers</a>
+      <a class="nav-link" href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ── Hero ── -->
+  <section class="gal-hero">
+    <div class="kicker">Our Moments</div>
+    <h1>School Gallery</h1>
+    <p>Campus architecture, facilities, newspaper features and student activities from Manejwala International School and Oxbridge Kindergarten.</p>
+  </section>
+
+  <!-- ── Filters ── -->
+  <div class="filter-bar" id="filterBar"></div>
+
+  <!-- ── Gallery grid ── -->
+  <div class="gallery-wrap">
+    <div id="stateBox" class="state-box">
+      <svg width="52" height="52" viewBox="0 0 24 24" fill="var(--teal)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      <p>Loading photos…</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid" style="display:none;"></div>
+  </div>
+
+  <!-- ── Lightbox ── -->
+  <div class="lightbox-overlay" id="lightboxOverlay" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">›</button>
+    <div class="lightbox-img-wrap">
+      <img id="lightboxImg" src="" alt="">
+      <div class="lightbox-cap" id="lightboxCap"></div>
+    </div>
+  </div>
+
+  <footer><p>© <span id="year"></span> <strong>Aspan Educational Foundation</strong>. All Rights Reserved.</p></footer>
+
+  <script>
+  // ══════════════════════════════════════════════════════════════════
+  //  ★  GOOGLE SHEET CONFIG — paste your Apps Script web app URL ★
+  //
+  //  Steps:
+  //  1. Create a Google Sheet with these columns (Row 1 = headers):
+  //     A: active   B: category   C: imageUrl   D: caption
+  //
+  //     Example row:
+  //     YES | Architecture | https://raw.githubusercontent.com/.../photo.jpg | Main school building, front view
+  //
+  //     Suggested category values (you can use any words you like):
+  //     Architecture, Facilities, Newspaper, Activities
+  //
+  //  2. Extensions → Apps Script → paste the doGet() code below →
+  //     Deploy as Web App (Anyone can access) → copy the URL
+  //
+  //  3. Replace the SHEET_URL value below with your deployed URL
+  //     (You can reuse the exact same Apps Script pattern as careers.html,
+  //      just point it at this gallery sheet instead — or add these 4
+  //      columns as a second tab in the same spreadsheet and deploy a
+  //      second web app pointed at that tab.)
+  //
+  //  Apps Script code to paste:
+  //  ─────────────────────────────────────────────────────────────
+  //  function doGet() {
+  //    const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  //    const rows  = sheet.getDataRange().getValues();
+  //    const keys  = rows[0];
+  //    const data  = rows.slice(1)
+  //      .filter(r => String(r[0]).toUpperCase() === 'YES')
+  //      .map(r => Object.fromEntries(keys.map((k,i) => [k, r[i]])));
+  //    return ContentService
+  //      .createTextOutput(JSON.stringify(data))
+  //      .setMimeType(ContentService.MimeType.JSON);
+  //  }
+  //  ─────────────────────────────────────────────────────────────
+  // ══════════════════════════════════════════════════════════════════
+  const SHEET_URL = "PASTE_YOUR_GALLERY_SHEET_APPS_SCRIPT_URL_HERE";
+
+  let allPhotos = [];
+  let filteredPhotos = [];
+  let currentIndex = 0;
+
+  async function loadGallery() {
+    const stateBox = document.getElementById('stateBox');
+    const grid = document.getElementById('galleryGrid');
+
+    if (SHEET_URL === "PASTE_YOUR_GALLERY_SHEET_APPS_SCRIPT_URL_HERE") {
+      stateBox.innerHTML = `
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="var(--orange)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        <p><strong>Sheet not connected yet.</strong><br>Paste your Google Apps Script URL into the <code>SHEET_URL</code> variable near the bottom of this file.</p>`;
+      return;
+    }
+
+    try {
+      const res = await fetch(SHEET_URL);
+      const data = await res.json();
+      allPhotos = Array.isArray(data) ? data : [];
+      if (!allPhotos.length) {
+        stateBox.innerHTML = `
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="var(--teal)"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          <p>No photos added yet. Check back soon!</p>`;
+        return;
+      }
+      buildFilters();
+      renderGrid(allPhotos);
+    } catch (e) {
+      stateBox.innerHTML = `
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="var(--orange)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        <p><strong>Could not load the gallery.</strong><br>Check that your Apps Script URL is correct and deployed as a public Web App.</p>`;
+    }
+  }
+
+  function buildFilters() {
+    const categories = ['All', ...new Set(allPhotos.map(p => p.category).filter(Boolean))];
+    const bar = document.getElementById('filterBar');
+    bar.innerHTML = categories.map((cat, i) =>
+      `<button class="filter-pill${i === 0 ? ' active' : ''}" data-cat="${cat}">${cat}</button>`
+    ).join('');
+    bar.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        bar.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        renderGrid(cat === 'All' ? allPhotos : allPhotos.filter(p => p.category === cat));
+      });
+    });
+  }
+
+  function renderGrid(photos) {
+    filteredPhotos = photos;
+    const stateBox = document.getElementById('stateBox');
+    const grid = document.getElementById('galleryGrid');
+    stateBox.style.display = 'none';
+    grid.style.display = 'block';
+
+    grid.innerHTML = photos.map((p, i) => `
+      <div class="gallery-item" data-index="${i}">
+        <span class="gallery-tag">${p.category || ''}</span>
+        <img src="${p.imageUrl}" alt="${p.caption || ''}" loading="lazy">
+        ${p.caption ? `<div class="gallery-caption">${p.caption}</div>` : ''}
+      </div>
+    `).join('');
+
+    grid.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', () => openLightbox(+item.dataset.index));
+    });
+  }
+
+  function openLightbox(index) {
+    currentIndex = index;
+    showLightboxImage();
+    document.getElementById('lightboxOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function showLightboxImage() {
+    const photo = filteredPhotos[currentIndex];
+    document.getElementById('lightboxImg').src = photo.imageUrl;
+    document.getElementById('lightboxImg').alt = photo.caption || '';
+    document.getElementById('lightboxCap').textContent = photo.caption || '';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightboxOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function nextImage() {
+    currentIndex = (currentIndex + 1) % filteredPhotos.length;
+    showLightboxImage();
+  }
+
+  function prevImage() {
+    currentIndex = (currentIndex - 1 + filteredPhotos.length) % filteredPhotos.length;
+    showLightboxImage();
+  }
+
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  document.getElementById('lightboxNext').addEventListener('click', nextImage);
+  document.getElementById('lightboxPrev').addEventListener('click', prevImage);
+  document.getElementById('lightboxOverlay').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeLightbox();
+  });
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightboxOverlay').classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') nextImage();
+    if (e.key === 'ArrowLeft') prevImage();
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+  loadGallery();
+  </script>
+</body>
+</html>
