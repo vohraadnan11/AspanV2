@@ -244,43 +244,28 @@
 
   <script>
   // ══════════════════════════════════════════════════════════════════
-  //  ★  GOOGLE SHEET CONFIG — paste your Apps Script web app URL ★
+  //  ★  GOOGLE DRIVE AUTO-SYNC CONFIG — paste your Apps Script URL ★
   //
-  //  Steps:
-  //  1. Create a Google Sheet with these columns (Row 1 = headers):
-  //     A: active   B: category   C: imageUrl   D: caption
+  //  This gallery pulls photos directly from a Google Drive folder —
+  //  no spreadsheet editing needed. Just drop a photo into the right
+  //  subfolder and it appears here automatically.
   //
-  //     Example row:
-  //     YES | Architecture | https://raw.githubusercontent.com/.../photo.jpg | Main school building, front view
+  //  Setup (one-time):
+  //  1. In Google Drive, create folder "Gallery Photos" with 4
+  //     subfolders inside it: Architecture, Facilities, Newspaper,
+  //     Activities. Share the main folder as "Anyone with the link".
+  //  2. Go to script.google.com → New project → paste the
+  //     gallery_apps_script.gs code (provided separately) →
+  //     set GALLERY_FOLDER_ID to your folder's ID →
+  //     Deploy → New deployment → Web app → Anyone → Deploy
+  //  3. Paste the resulting /exec URL below.
   //
-  //     Suggested category values (you can use any words you like):
-  //     Architecture, Facilities, Newspaper, Activities
-  //
-  //  2. Extensions → Apps Script → paste the doGet() code below →
-  //     Deploy as Web App (Anyone can access) → copy the URL
-  //
-  //  3. Replace the SHEET_URL value below with your deployed URL
-  //     (You can reuse the exact same Apps Script pattern as careers.html,
-  //      just point it at this gallery sheet instead — or add these 4
-  //      columns as a second tab in the same spreadsheet and deploy a
-  //      second web app pointed at that tab.)
-  //
-  //  Apps Script code to paste:
-  //  ─────────────────────────────────────────────────────────────
-  //  function doGet() {
-  //    const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  //    const rows  = sheet.getDataRange().getValues();
-  //    const keys  = rows[0];
-  //    const data  = rows.slice(1)
-  //      .filter(r => String(r[0]).toUpperCase() === 'YES')
-  //      .map(r => Object.fromEntries(keys.map((k,i) => [k, r[i]])));
-  //    return ContentService
-  //      .createTextOutput(JSON.stringify(data))
-  //      .setMimeType(ContentService.MimeType.JSON);
-  //  }
-  //  ─────────────────────────────────────────────────────────────
+  //  To add a photo later: just drop it into the matching subfolder
+  //  in Drive. It appears on the site automatically, filed under
+  //  that folder's name as its category, with the filename as the
+  //  caption (rename the file in Drive to change the caption).
   // ══════════════════════════════════════════════════════════════════
-  const SHEET_URL = "PASTE_YOUR_GALLERY_SHEET_APPS_SCRIPT_URL_HERE";
+  const SHEET_URL = "PASTE_YOUR_GALLERY_APPS_SCRIPT_URL_HERE";
 
   let allPhotos = [];
   let filteredPhotos = [];
