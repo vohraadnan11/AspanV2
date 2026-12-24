@@ -185,42 +185,48 @@
       background:var(--cream); clip-path:polygon(0 55%,15% 90%,33% 45%,50% 72%,70% 20%,86% 55%,100% 12%,100% 100%,0 100%);
       border-top:4px solid var(--sky);
     }
-    /* School info board (top of page) */
-    .search-wrap { background:#e7f2f5; padding:34px 18px 40px; }
-    .search-card {
-      max-width:1040px; margin:auto; background:#fff; border:1px solid #d9e6e9;
-      box-shadow:var(--shadow); padding:25px; border-radius:12px;
-    }
-    .search-heading { text-align:center; margin-bottom:24px; }
-    .search-heading h2 { margin:0; color:var(--teal); font:700 25px Georgia,serif; }
-    .search-heading p { color:var(--muted); margin:7px 0 0; font-size:14px; }
+    /* School logo strip (top of page) */
+    .search-wrap { background:#e7f2f5; padding:18px 18px 22px; }
+    .search-card { max-width:1040px; margin:auto; }
+    .search-heading { text-align:center; margin-bottom:14px; }
+    .search-heading h2 { margin:0; color:var(--teal); font:700 17px Georgia,serif; }
 
     .school-board {
-      display:grid; grid-template-columns:1fr 1fr; gap:22px;
+      display:flex; justify-content:center; align-items:flex-start; gap:40px;
     }
     .school-card {
-      background:#fbfcfc; border:1px solid #d6e0e3; border-radius:10px;
-      padding:26px 20px; text-align:center;
-      display:flex; flex-direction:column; align-items:center;
+      display:flex; flex-direction:column; align-items:center; cursor:pointer;
+      background:none; border:0; padding:0;
     }
     .school-logo {
       width:84px; height:84px; object-fit:contain; border-radius:50%;
-      background:#fff; border:2px solid #d6e0e3; padding:6px; margin-bottom:14px;
+      background:#fff; margin-bottom:8px; transition:transform .18s;
     }
+    .school-card:hover .school-logo { transform:translateY(-2px) scale(1.05); }
     .school-name {
-      color:var(--teal); font:700 19px/1.25 Georgia,serif; margin:0 0 12px;
-    }
-    .school-info { width:100%; }
-    .school-info p {
-      color:var(--muted); font-size:13.5px; line-height:1.7; margin:0 0 4px;
+      color:var(--teal); font:700 12.5px/1.25 Inter,sans-serif; margin:0; text-align:center;
     }
 
     @media(max-width:700px){
-      .school-board { grid-template-columns:1fr 1fr; gap:12px; }
-      .school-card { padding:18px 10px; }
-      .school-logo { width:60px; height:60px; margin-bottom:10px; }
-      .school-name { font-size:14.5px; margin-bottom:8px; }
-      .school-info p { font-size:11.5px; line-height:1.5; }
+      .school-board { gap:30px; }
+      .school-logo { width:68px; height:68px; margin-bottom:6px; }
+      .school-name { font-size:11px; }
+    }
+
+    /* Logo lightbox */
+    .logo-lightbox-overlay {
+      position:fixed; inset:0; background:rgba(11,61,74,.85); z-index:400;
+      display:flex; align-items:center; justify-content:center; padding:20px;
+      opacity:0; visibility:hidden; transition:opacity .22s, visibility .22s;
+    }
+    .logo-lightbox-overlay.open { opacity:1; visibility:visible; }
+    .logo-lightbox-overlay img {
+      max-width:min(400px,80vw); max-height:70vh; border-radius:16px;
+      background:#fff; padding:20px; box-shadow:0 20px 60px rgba(0,0,0,.4);
+    }
+    .logo-lightbox-close {
+      position:fixed; top:20px; right:20px; width:40px; height:40px; border-radius:50%;
+      background:rgba(255,255,255,.15); border:0; color:#fff; font-size:19px; cursor:pointer;
     }
     /* Content */
     .section { padding:72px 5vw; }
@@ -330,9 +336,8 @@
       .slide-content .primary-btn { padding:10px 17px; font-size:13px; }
       .slide-arrow { width:32px; height:32px; }
       .slide-arrow.prev { left:7px; } .slide-arrow.next { right:7px; }
-      .search-wrap { padding:24px 14px 30px; }
-      .search-card { padding:22px 17px; }
-      .search-heading h2 { font-size:22px; }
+      .search-wrap { padding:14px 14px 18px; }
+      .search-heading h2 { font-size:15px; }
       .search-grid { grid-template-columns:1fr; gap:13px; }
       .field select { height:50px; font-size:15px; }
       .section { padding:48px 22px; }
@@ -405,29 +410,24 @@
         </div>
         <div class="school-board">
 
-          <!-- ══ SCHOOL 1 CARD — edit logo/name/info below ══ -->
-          <div class="school-card">
+          <button class="school-card" type="button" data-logo="https://raw.githubusercontent.com/vohraadnan11/AspanV2/3cfa7870601159c4aac90a8b5277a52d64829139/photos/IMG-20261210-WA0012.jpg" data-name="Manejwala International School">
             <img class="school-logo" src="https://raw.githubusercontent.com/vohraadnan11/AspanV2/3cfa7870601159c4aac90a8b5277a52d64829139/photos/IMG-20261210-WA0012.jpg" alt="Manejwala International School logo">
             <h3 class="school-name">Manejwala International School</h3>
-            <!-- ══ Add info lines here (classes, standards, medium, etc.) — one <p> per line ══ -->
-            <div class="school-info">
-              <p>PASTE SCHOOL INFO HERE — e.g. classes, standards, medium</p>
-            </div>
-          </div>
+          </button>
 
-          <!-- ══ SCHOOL 2 CARD — edit logo/name/info below ══ -->
-          <div class="school-card">
+          <button class="school-card" type="button" data-logo="https://raw.githubusercontent.com/vohraadnan11/AspanV2/3cfa7870601159c4aac90a8b5277a52d64829139/photos/IMG-20261210-WA0011.jpg" data-name="Oxbridge Kindergarten">
             <img class="school-logo" src="https://raw.githubusercontent.com/vohraadnan11/AspanV2/3cfa7870601159c4aac90a8b5277a52d64829139/photos/IMG-20261210-WA0011.jpg" alt="Oxbridge Kindergarten logo">
             <h3 class="school-name">Oxbridge Kindergarten</h3>
-            <!-- ══ Add info lines here (classes, standards, medium, etc.) — one <p> per line ══ -->
-            <div class="school-info">
-              <p>PASTE SCHOOL INFO HERE — e.g. classes, standards, medium</p>
-            </div>
-          </div>
+          </button>
 
         </div>
       </div>
     </section>
+
+    <div class="logo-lightbox-overlay" id="logoLightboxOverlay" role="dialog" aria-modal="true">
+      <button class="logo-lightbox-close" id="logoLightboxClose" aria-label="Close">✕</button>
+      <img id="logoLightboxImg" src="" alt="">
+    </div>
 
     <section class="hero" id="home" aria-label="School image slideshow">
       <!-- SLIDESHOW 1 IMAGE: replace this URL to change the first slide. -->
@@ -1026,6 +1026,30 @@
 
     // Admission button opens the official Google Form in a new tab.
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // School logo lightbox
+    (function(){
+      const overlay = document.getElementById('logoLightboxOverlay');
+      const img = document.getElementById('logoLightboxImg');
+      const closeBtn = document.getElementById('logoLightboxClose');
+
+      document.querySelectorAll('.school-card').forEach(card => {
+        card.addEventListener('click', () => {
+          img.src = card.dataset.logo;
+          img.alt = card.dataset.name;
+          overlay.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      function closeLogoLightbox() {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+      closeBtn.addEventListener('click', closeLogoLightbox);
+      overlay.addEventListener('click', e => { if (e.target === e.currentTarget) closeLogoLightbox(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLogoLightbox(); });
+    })();
   </script>
 </body>
 </html>
