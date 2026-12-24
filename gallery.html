@@ -108,34 +108,55 @@
     .state-box p { font-size:15px; line-height:1.7; max-width:420px; margin:0 auto; }
     .state-box strong { color:var(--teal); }
 
-    /* ── Masonry-style grid ── */
-    .gallery-wrap { max-width:1200px; margin:0 auto; padding:26px max(5vw,20px) 70px; }
+    /* ── Google Photos-style mosaic grid ── */
+    .gallery-wrap { max-width:1300px; margin:0 auto; padding:26px max(3vw,16px) 70px; }
     .gallery-grid {
-      columns: 4 220px; column-gap:14px;
+      display:grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      grid-auto-rows: 140px;
+      gap:6px;
     }
     .gallery-item {
-      break-inside:avoid; margin-bottom:14px; border-radius:14px; overflow:hidden;
-      position:relative; cursor:pointer; background:#eee;
-      box-shadow:0 3px 14px rgba(11,61,74,.09); transition:transform .22s, box-shadow .22s;
+      border-radius:10px; overflow:hidden;
+      position:relative; cursor:pointer; background:#e2e2e2;
+      transition:transform .18s, box-shadow .18s, z-index 0s;
     }
-    .gallery-item:hover { transform:translateY(-3px); box-shadow:0 10px 26px rgba(11,61,74,.18); }
-    .gallery-item img { width:100%; display:block; }
+    .gallery-item:hover {
+      transform:scale(1.035); box-shadow:0 10px 30px rgba(11,61,74,.28); z-index:5;
+    }
+    .gallery-item img {
+      width:100%; height:100%; display:block; object-fit:cover;
+    }
     .gallery-caption {
       position:absolute; left:0; right:0; bottom:0;
-      background:linear-gradient(0deg, rgba(11,61,74,.88), rgba(11,61,74,0));
-      color:#fff; padding:22px 12px 10px; font-size:12.5px; font-weight:600;
-      opacity:0; transition:opacity .22s;
+      background:linear-gradient(0deg, rgba(11,61,74,.85), rgba(11,61,74,0));
+      color:#fff; padding:24px 10px 8px; font-size:12px; font-weight:600;
+      opacity:0; transition:opacity .18s;
     }
     .gallery-item:hover .gallery-caption { opacity:1; }
     .gallery-tag {
-      position:absolute; top:10px; left:10px; background:var(--orange); color:#fff;
-      font:700 10px/1 Inter,sans-serif; letter-spacing:.6px; text-transform:uppercase;
-      padding:4px 9px; border-radius:20px;
+      position:absolute; top:8px; left:8px; background:var(--orange); color:#fff;
+      font:700 9px/1 Inter,sans-serif; letter-spacing:.5px; text-transform:uppercase;
+      padding:3px 8px; border-radius:20px; z-index:2;
     }
 
+    /* Mosaic sizing: a repeating pattern of big/wide/tall/normal tiles,
+       just like Google Photos' irregular-but-aligned grid */
+    .gallery-item.size-big    { grid-column: span 2; grid-row: span 2; }
+    .gallery-item.size-wide   { grid-column: span 2; grid-row: span 1; }
+    .gallery-item.size-tall   { grid-column: span 1; grid-row: span 2; }
+    .gallery-item.size-normal { grid-column: span 1; grid-row: span 1; }
+
     @media(max-width:700px){
-      .gallery-grid { columns: 2 150px; column-gap:10px; }
-      .gallery-item { margin-bottom:10px; border-radius:10px; }
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+        grid-auto-rows: 90px;
+        gap:4px;
+      }
+      .gallery-item { border-radius:7px; }
+      .gallery-item:hover { transform:none; box-shadow:none; }
+      .gallery-caption { padding:16px 6px 5px; font-size:10px; }
+      .gallery-tag { font-size:8px; padding:2px 6px; top:5px; left:5px; }
     }
 
     /* ── Lightbox ── */
@@ -317,15 +338,20 @@
     });
   }
 
+  // Repeating size pattern so the grid reads as a varied mosaic
+  // (big / wide / tall / normal / normal / normal / tall / wide ...)
+  // rather than a uniform grid — same idea as Google Photos' layout.
+  const SIZE_PATTERN = ['size-big', 'size-normal', 'size-normal', 'size-wide', 'size-tall', 'size-normal', 'size-normal', 'size-normal', 'size-tall', 'size-normal', 'size-wide', 'size-normal'];
+
   function renderGrid(photos) {
     filteredPhotos = photos;
     const stateBox = document.getElementById('stateBox');
     const grid = document.getElementById('galleryGrid');
     stateBox.style.display = 'none';
-    grid.style.display = 'block';
+    grid.style.display = 'grid';
 
     grid.innerHTML = photos.map((p, i) => `
-      <div class="gallery-item" data-index="${i}">
+      <div class="gallery-item ${SIZE_PATTERN[i % SIZE_PATTERN.length]}" data-index="${i}">
         <span class="gallery-tag">${p.category || ''}</span>
         <img src="${p.imageUrl}" alt="${p.caption || ''}" loading="lazy">
         ${p.caption ? `<div class="gallery-caption">${p.caption}</div>` : ''}
