@@ -110,8 +110,8 @@
     /* Navbar replacing old actionbar */
     .navbar {
       background:var(--orange); color:white; min-height:52px; display:flex;
-      align-items:center; justify-content:flex-end;
-      gap:4px; padding:0 max(4vw,18px);
+      align-items:center; justify-content:flex-end; flex-wrap:wrap;
+      gap:0; padding:0 max(2vw,10px);
     }
     .nav-link {
       color:white; font-size:13px; font-weight:700; letter-spacing:.3px;
@@ -185,23 +185,43 @@
       background:var(--cream); clip-path:polygon(0 55%,15% 90%,33% 45%,50% 72%,70% 20%,86% 55%,100% 12%,100% 100%,0 100%);
       border-top:4px solid var(--sky);
     }
-    /* Search panel */
+    /* School info board (top of page) */
     .search-wrap { background:#e7f2f5; padding:34px 18px 40px; }
     .search-card {
       max-width:1040px; margin:auto; background:#fff; border:1px solid #d9e6e9;
       box-shadow:var(--shadow); padding:25px; border-radius:12px;
     }
-    .search-heading { text-align:center; margin-bottom:20px; }
+    .search-heading { text-align:center; margin-bottom:24px; }
     .search-heading h2 { margin:0; color:var(--teal); font:700 25px Georgia,serif; }
     .search-heading p { color:var(--muted); margin:7px 0 0; font-size:14px; }
-    .search-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-    .field label { display:block; font-size:12px; font-weight:750; color:var(--teal); margin:0 0 7px 2px; }
-    .field select {
-      width:100%; height:52px; border:1px solid #d6e0e3; border-radius:5px; padding:0 14px;
-      color:#68767b; background:#fbfcfc; outline-color:var(--sky);
+
+    .school-board {
+      display:grid; grid-template-columns:1fr 1fr; gap:22px;
     }
-    .search-submit { display:flex; justify-content:center; margin-top:20px; }
-    .search-submit button { min-width:210px; justify-content:center; }
+    .school-card {
+      background:#fbfcfc; border:1px solid #d6e0e3; border-radius:10px;
+      padding:26px 20px; text-align:center;
+      display:flex; flex-direction:column; align-items:center;
+    }
+    .school-logo {
+      width:84px; height:84px; object-fit:contain; border-radius:50%;
+      background:#fff; border:2px solid #d6e0e3; padding:6px; margin-bottom:14px;
+    }
+    .school-name {
+      color:var(--teal); font:700 19px/1.25 Georgia,serif; margin:0 0 12px;
+    }
+    .school-info { width:100%; }
+    .school-info p {
+      color:var(--muted); font-size:13.5px; line-height:1.7; margin:0 0 4px;
+    }
+
+    @media(max-width:700px){
+      .school-board { grid-template-columns:1fr 1fr; gap:12px; }
+      .school-card { padding:18px 10px; }
+      .school-logo { width:60px; height:60px; margin-bottom:10px; }
+      .school-name { font-size:14.5px; margin-bottom:8px; }
+      .school-info p { font-size:11.5px; line-height:1.5; }
+    }
     /* Content */
     .section { padding:72px 5vw; }
     .section-inner { max-width:1120px; margin:auto; }
@@ -297,8 +317,8 @@
       .brandmark { width:52px; height:52px; flex-basis:52px; }
       .brand-name { font-size:18px; max-width:250px; }
       .brand-tag { font-size:11px; }
-      .navbar { gap:0; justify-content:space-around; padding:0 6px; min-height:46px; }
-      .nav-link { font-size:11px; padding:12px 8px; letter-spacing:0; }
+      .navbar { gap:0; justify-content:center; padding:0 4px; min-height:auto; flex-wrap:wrap; }
+      .nav-link { font-size:11px; padding:10px 8px; letter-spacing:0; flex:0 0 auto; }
       .float-btns { bottom:20px; right:14px; }
       .float-pill { padding:11px 16px; font-size:13px; gap:8px; }
       .hero { height:370px; min-height:370px; }
@@ -378,6 +398,37 @@
   </header>
 
   <main>
+    <section class="search-wrap" aria-label="Our schools overview">
+      <div class="search-card">
+        <div class="search-heading">
+          <h2>Explore Our Schools in Anand</h2>
+        </div>
+        <div class="school-board">
+
+          <!-- ══ SCHOOL 1 CARD — edit logo/name/info below ══ -->
+          <div class="school-card">
+            <img class="school-logo" src="PASTE_MANEJWALA_LOGO_URL_HERE" alt="Manejwala International School logo">
+            <h3 class="school-name">Manejwala International School</h3>
+            <!-- ══ Add info lines here (classes, standards, medium, etc.) — one <p> per line ══ -->
+            <div class="school-info">
+              <p>PASTE SCHOOL INFO HERE — e.g. classes, standards, medium</p>
+            </div>
+          </div>
+
+          <!-- ══ SCHOOL 2 CARD — edit logo/name/info below ══ -->
+          <div class="school-card">
+            <img class="school-logo" src="PASTE_OXBRIDGE_LOGO_URL_HERE" alt="Oxbridge Kindergarten logo">
+            <h3 class="school-name">Oxbridge Kindergarten</h3>
+            <!-- ══ Add info lines here (classes, standards, medium, etc.) — one <p> per line ══ -->
+            <div class="school-info">
+              <p>PASTE SCHOOL INFO HERE — e.g. classes, standards, medium</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
     <section class="hero" id="home" aria-label="School image slideshow">
       <!-- SLIDESHOW 1 IMAGE: replace this URL to change the first slide. -->
 <div class="slide active" style="background-image:url('https://raw.githubusercontent.com/vohraadnan11/AspanV2/029b48cf2a1f204df45646a901b5b3c1fd8cf608/photos/468310921_122186170622178575_1852945151479125700_n%20(1).jpg')">
@@ -415,24 +466,6 @@
         <button class="dot" aria-label="Show slide 3"></button>
       </div>
       <div class="wave"></div>
-    </section>
-
-    <section class="search-wrap" aria-label="Find a school demo search">
-      <div class="search-card">
-        <div class="search-heading">
-          <h2>Explore Our Schools in Anand</h2>
-          <p>Manejwala International School and Oxbridge Kindergarten — both located in Anand, Gujarat.</p>
-        </div>
-        <form id="schoolSearch">
-          <div class="search-grid">
-            <div class="field"><label for="board">BOARD</label><select id="board"><option value="">Select Board</option></select></div>
-            <div class="field"><label for="state">STATE</label><select id="state"><option value="">Select State</option></select></div>
-            <div class="field"><label for="city">CITY</label><select id="city"><option value="">Select City</option></select></div>
-            <div class="field"><label for="branch">BRANCH</label><select id="branch"><option value="">Select Branch</option></select></div>
-          </div>
-          <div class="search-submit"><button class="primary-btn" type="submit"><span>⌕</span> FIND SCHOOL</button></div>
-        </form>
-      </div>
     </section>
 
     <section class="section" id="who">
@@ -989,12 +1022,6 @@
         tab.setAttribute('aria-selected', 'true');
         document.getElementById('tabContent').innerHTML = tabContent[tab.dataset.tab];
       });
-    });
-
-    // Demo-only search: dropdowns intentionally have no data yet.
-    document.getElementById('schoolSearch').addEventListener('submit', event => {
-      event.preventDefault();
-      alert('Demo search only. Board, State, City and Branch options can be connected when your school data is ready.');
     });
 
     // Admission button opens the official Google Form in a new tab.
