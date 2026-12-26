@@ -228,6 +228,17 @@
       position:fixed; top:20px; right:20px; width:40px; height:40px; border-radius:50%;
       background:rgba(255,255,255,.15); border:0; color:#fff; font-size:19px; cursor:pointer;
     }
+    .logo-lightbox-info {
+      background:#fff; border-radius:14px; padding:20px 24px; margin-top:4px;
+      max-width:min(400px,80vw); text-align:left; box-shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    .logo-lightbox-info h4 {
+      color:var(--teal); font:700 17px/1.3 Georgia,serif; margin:0 0 10px;
+    }
+    .logo-lightbox-info p {
+      color:var(--muted); font-size:13.5px; line-height:1.75; margin:0 0 6px;
+    }
+    .logo-lightbox-content { display:flex; flex-direction:column; align-items:center; }
     /* Content */
     .section { padding:72px 5vw; }
     .section-inner { max-width:1120px; margin:auto; }
@@ -410,12 +421,22 @@
         </div>
         <div class="school-board">
 
-          <button class="school-card" type="button" data-logo="https://raw.githubusercontent.com/vohraadnan11/AspanV2/3cfa7870601159c4aac90a8b5277a52d64829139/photos/IMG-20261210-WA0012.jpg" data-name="Manejwala International School">
+          <!-- ══ EDIT data-classes / data-features for this school below ══ -->
+          <button class="school-card" type="button"
+            data-logo="https://raw.githubusercontent.com/vohraadnan11/AspanV2/3cfa7870601159c4aac90a8b5277a52d64829139/photos/IMG-20261210-WA0012.jpg"
+            data-name="Manejwala International School"
+            data-classes="English Medium · PASTE CLASSES/STANDARDS HERE"
+            data-features="PASTE A BRIEF NOTE ON THIS SCHOOL'S FEATURES HERE — e.g. NEP 2020 curriculum, experienced faculty, smart classrooms, co-curricular activities.">
             <img class="school-logo" src="https://raw.githubusercontent.com/vohraadnan11/AspanV2/3cfa7870601159c4aac90a8b5277a52d64829139/photos/IMG-20261210-WA0012.jpg" alt="Manejwala International School logo">
             <h3 class="school-name">Manejwala International School</h3>
           </button>
 
-          <button class="school-card" type="button" data-logo="https://raw.githubusercontent.com/vohraadnan11/AspanV2/3cfa7870601159c4aac90a8b5277a52d64829139/photos/IMG-20261210-WA0011.jpg" data-name="Oxbridge Kindergarten">
+          <!-- ══ EDIT data-classes / data-features for this school below ══ -->
+          <button class="school-card" type="button"
+            data-logo="https://raw.githubusercontent.com/vohraadnan11/AspanV2/3cfa7870601159c4aac90a8b5277a52d64829139/photos/IMG-20261210-WA0011.jpg"
+            data-name="Oxbridge Kindergarten"
+            data-classes="Pre-Primary · PASTE CLASSES/STANDARDS HERE"
+            data-features="PASTE A BRIEF NOTE ON THIS SCHOOL'S FEATURES HERE — e.g. play-based learning, nurturing environment, early literacy & numeracy.">
             <img class="school-logo" src="https://raw.githubusercontent.com/vohraadnan11/AspanV2/3cfa7870601159c4aac90a8b5277a52d64829139/photos/IMG-20261210-WA0011.jpg" alt="Oxbridge Kindergarten logo">
             <h3 class="school-name">Oxbridge Kindergarten</h3>
           </button>
@@ -426,7 +447,14 @@
 
     <div class="logo-lightbox-overlay" id="logoLightboxOverlay" role="dialog" aria-modal="true">
       <button class="logo-lightbox-close" id="logoLightboxClose" aria-label="Close">✕</button>
-      <img id="logoLightboxImg" src="" alt="">
+      <div class="logo-lightbox-content">
+        <img id="logoLightboxImg" src="" alt="">
+        <div class="logo-lightbox-info">
+          <h4 id="logoLightboxName"></h4>
+          <p id="logoLightboxClasses"></p>
+          <p id="logoLightboxFeatures"></p>
+        </div>
+      </div>
     </div>
 
     <section class="hero" id="home" aria-label="School image slideshow">
@@ -1027,16 +1055,22 @@
     // Admission button opens the official Google Form in a new tab.
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // School logo lightbox
+    // School logo lightbox (with brief info box)
     (function(){
       const overlay = document.getElementById('logoLightboxOverlay');
       const img = document.getElementById('logoLightboxImg');
       const closeBtn = document.getElementById('logoLightboxClose');
+      const nameEl = document.getElementById('logoLightboxName');
+      const classesEl = document.getElementById('logoLightboxClasses');
+      const featuresEl = document.getElementById('logoLightboxFeatures');
 
       document.querySelectorAll('.school-card').forEach(card => {
         card.addEventListener('click', () => {
           img.src = card.dataset.logo;
           img.alt = card.dataset.name;
+          nameEl.textContent = card.dataset.name || '';
+          classesEl.textContent = card.dataset.classes || '';
+          featuresEl.textContent = card.dataset.features || '';
           overlay.classList.add('open');
           document.body.style.overflow = 'hidden';
         });
